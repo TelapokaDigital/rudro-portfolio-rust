@@ -1,4 +1,11 @@
-use axum::{Json, Router, response::Html, routing::get};
+use axum::{
+    Json, Router,
+    http::{HeaderValue, header},
+    middleware::{self, Next},
+    response::{Html, Response},
+    extract::Request,
+    routing::get,
+};
 use serde::Serialize;
 
 const INDEX_HTML: &str = include_str!("index.html");
@@ -49,11 +56,31 @@ async fn projects() -> Json<Vec<Project>> {
     ])
 }
 
+async fn security_headers(req: Request, next: Next) -> Response {
+    let mut res = next.run(req).await;
+    let h = res.headers_mut();
+    h.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+    h.insert(header::X_FRAME_OPTIONS, HeaderValue::from_static("DENY"));
+    h.insert(header::REFERRER_POLICY, HeaderValue::from_static("strict-origin-when-cross-origin"));
+    h.insert(
+        header::CONTENT_SECURITY_POLICY,
+        HeaderValue::from_static(
+            "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; frame-ancestors 'none'",
+        ),
+    );
+    h.insert(
+        header::STRICT_TRANSPORT_SECURITY,
+        HeaderValue::from_static("max-age=31536000; includeSubDomains"),
+    );
+    res
+}
+
 pub fn app() -> Router {
     Router::new()
         .route("/", get(home))
         .route("/api/health", get(health))
         .route("/api/projects", get(projects))
+        .layer(middleware::from_fn(security_headers))
 }
 
 #[cfg(test)]

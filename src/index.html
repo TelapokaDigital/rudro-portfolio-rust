@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MD Ratin Ahmed Rudro — Software Developer & Founder</title>
 <meta name="description" content="Portfolio of MD Ratin Ahmed Rudro, software developer and founder from Ashulia, Savar, Dhaka. Builder of Pashe Achi and Brikho Bazar.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23070707%27/%3E%3Crect x=%273%27 y=%273%27 width=%276%27 height=%2726%27 fill=%27%23f2f0eb%27/%3E%3Cpath d=%27M9 3h8a7 7 0 0 1 0 14H9z%27 fill=%27%23f97415%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
@@ -37,13 +38,13 @@ footer{border-top:1px solid #262626;padding:26px 5vw;display:flex;justify-conten
 @media(max-width:640px){nav .links{gap:16px}nav .links a:nth-child(2){display:none}section{padding-top:80px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body>
-<nav><div class="logo">RUDRO<span>.</span></div><div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-6px;margin-right:8px"><rect x="3" y="3" width="6" height="26" fill="#f2f0eb"/><path d="M9 3h8a7 7 0 0 1 0 14H9z" fill="#f97415"/><path d="M16 17l8 12h-7l-6-9z" fill="#f2f0eb"/></svg>RUDRO<span>.</span></div><div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 <main>
 <header class="hero">
 <div class="kicker">Ashulia, Savar, Dhaka — Bangladesh</div>
 <h1><span class="line"><span class="inner">MD RATIN</span></span><span class="line"><span class="inner">AHMED RUDRO</span></span></h1>
 <p class="role"><b>Software developer &amp; founder.</b> I build web platforms and businesses — from a help platform for people in need to an online plant shop.</p>
-<div class="badge"><span class="dot"></span><span id="status">Powered by Rust + Axum</span></div>
+<div class="badge"><span class="dot"></span><span id="status">Available for new projects</span></div>
 <div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn ghost" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener">GitHub</a></div>
 </header>
 
@@ -51,7 +52,7 @@ footer{border-top:1px solid #262626;padding:26px 5vw;display:flex;justify-conten
 <div class="grid">
 <article class="card"><div class="tag">HELP PLATFORM</div><h3><a href="https://pashe-achi-ten.vercel.app" target="_blank" rel="noopener">Pashe Achi</a></h3><p>A Bangla &amp; English platform where people in need post verified help requests with video and documents, and visitors step in to help. Donor, recipient and admin panels.</p></article>
 <article class="card"><div class="tag">E-COMMERCE</div><h3>Brikho Bazar</h3><p>An online plant-selling business — premium branding, product photography and a shop built around one idea: plants and humans, close together.</p></article>
-<article class="card"><div class="tag">THIS SITE</div><h3>Rust Portfolio</h3><p>This portfolio runs on Rust with the Axum framework, deployed as a Vercel Function. Fast, safe, and typed end to end.</p></article>
+<article class="card"><div class="tag">TOOLS</div><h3>Cash &amp; Bkash Tracker</h3><p>A simple tracker for group money — who paid, how much, cash or Bkash — so every taka stays accounted for.</p></article>
 </div></section>
 
 <section id="skills" class="reveal"><h2>What I build with</h2><p class="sub">Web, apps and the systems behind them — with security taken seriously.</p>
@@ -66,9 +67,9 @@ footer{border-top:1px solid #262626;padding:26px 5vw;display:flex;justify-conten
 <div class="cta"><a class="btn primary" href="tel:+8801581959787">Call +880 1581-959787</a><a class="btn ghost" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener">GitHub — TelapokaDigital</a></div>
 </section>
 </main>
-<footer><span>© 2026 MD Ratin Ahmed Rudro</span><span>Built with Rust 🦀 on Vercel</span></footer>
+<footer><span>© 2026 MD Ratin Ahmed Rudro</span><span>Ashulia, Savar, Dhaka</span></footer>
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-fetch('/api/health').then(r=>r.json()).then(d=>{document.getElementById('status').textContent='Live · Rust + Axum · '+d.status}).catch(()=>{});
+
 </script></body></html>
