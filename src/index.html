@@ -45,6 +45,12 @@ footer{border-top:1px solid #262626;padding:26px 5vw;display:flex;justify-conten
 .hero .role{animation-delay:.35s}.hero .badge{animation-delay:.5s}.hero .cta{animation-delay:.65s}
 @keyframes fadeUp{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
 #progress{position:fixed;top:0;left:0;height:3px;background:#f97415;width:0;z-index:20;transform-origin:left}
+.btn{display:inline-flex;align-items:center;gap:9px}.btn svg{width:19px;height:19px;fill:currentColor;flex:none}
+.btn.wa{background:#25d366;color:#06281a;border-color:#25d366}.btn.tg{background:#229ed9;color:#fff;border-color:#229ed9}
+.btn.gh{background:#161b22;color:#fff;border-color:#30363d}.btn.mailbtn{background:#f97415;color:#111;border-color:#f97415}
+.btn.wa:hover,.btn.tg:hover,.btn.gh:hover{filter:brightness(1.1)}
+h1 .ch{display:inline-block;opacity:0;transform:translate3d(0,60%,0) rotate(6deg);animation:chIn .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes chIn{to{opacity:1;transform:none}}
 </style></head><body><div id="progress"></div>
 <nav><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-6px;margin-right:8px"><rect x="3" y="3" width="6" height="26" fill="#f2f0eb"/><path d="M9 3h8a7 7 0 0 1 0 14H9z" fill="#f97415"/><path d="M16 17l8 12h-7l-6-9z" fill="#f2f0eb"/></svg>RUDRO<span>.</span></div><div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
 <main>
@@ -53,7 +59,7 @@ footer{border-top:1px solid #262626;padding:26px 5vw;display:flex;justify-conten
 <h1><span class="line"><span class="inner">MD RATIN</span></span><span class="line"><span class="inner">AHMED RUDRO</span></span></h1>
 <p class="role"><b>Software developer &amp; founder.</b> I build web platforms and businesses — from a help platform for people in need to an online plant shop.</p>
 <div class="badge"><span class="dot"></span><span id="status">Available for new projects</span></div>
-<div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn ghost" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener">GitHub</a></div>
+<div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></div>
 </header>
 
 <section id="work" class="reveal"><h2>Selected work</h2><p class="sub">Real products, built end to end — design, code, deployment.</p>
@@ -71,8 +77,8 @@ footer{border-top:1px solid #262626;padding:26px 5vw;display:flex;justify-conten
 <section id="about" class="reveal"><h2>About</h2><p class="sub">I'm Rudro — an Electrical Technology student at IMB Polytechnic who fell in love with software. I design it, code it, secure it and ship it. My goal is simple: keep launching products that help real people.</p></section>
 
 <section id="contact" class="contact reveal"><h2>Let's build something</h2><p class="sub">Have an idea, a project, or just want to talk tech?</p>
-<a class="mail" href="mailto:ratinahmedrudro@gmail.com">ratinahmedrudro@gmail.com</a>
-<div class="cta"><a class="btn primary" href="mailto:ratinahmedrudro@gmail.com">Email me</a><a class="btn ghost" href="https://wa.me/12497023741" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="https://t.me/+12496671491" target="_blank" rel="noopener">Telegram</a><a class="btn ghost" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener">GitHub</a></div>
+<a class="mail" href="mailto:mdratinn@gmail.com">mdratinn@gmail.com</a>
+<div class="cta"><a class="btn mailbtn" href="mailto:mdratinn@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7h15.6L12 12.4z"/></svg>Email me</a><a class="btn wa" href="https://wa.me/12497023741" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a><a class="btn tg" href="https://t.me/+12496671491" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.8z"/></svg>Telegram</a><a class="btn gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></div>
 </section>
 </main>
 <footer><span>© 2026 MD Ratin Ahmed Rudro</span><span>Bangladesh</span></footer>
@@ -81,4 +87,5 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.targe
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';ticking=false})}},{passive:true});
+document.querySelectorAll('h1 .inner').forEach((el,li)=>{const t=el.textContent;el.textContent='';[...t].forEach((c,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c===' '?' ':c;sp.style.animationDelay=(li*0.45+i*0.055)+'s';el.appendChild(sp)})});
 </script></body></html>
