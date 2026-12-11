@@ -37,7 +37,7 @@ nav a{padding:8px 12px;border-radius:999px;color:var(--mut);font-size:.92rem;tra
 nav a:hover{color:var(--ink);background:rgba(200,241,105,.1)}
 .cta{background:var(--lime);color:#07110d!important;font-weight:700}
 main{position:relative;z-index:1;width:min(1120px,calc(100% - 32px));margin:0 auto}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px}
+.hero{display:flex;flex-direction:column;justify-content:center;padding:130px 0 50px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--lime);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 7px rgba(200,241,105,.15)}}
@@ -167,7 +167,7 @@ body.chat-open{overflow:hidden}
 .review b{display:block}.review small{color:var(--muted)}
 #reviewForm{margin-top:26px;background:rgba(200,241,105,.06);border:1px solid rgba(200,241,105,.2);border-radius:20px;padding:24px;display:grid;gap:12px}
 #reviewForm input,#reviewForm textarea,#reviewForm select{background:rgba(7,17,13,.6);border:1px solid rgba(242,247,238,.15);border-radius:14px;padding:13px 15px;color:var(--ink);font:inherit;outline:none;width:100%}
-#reviewForm button{background:linear-gradient(135deg,var(--lime),var(--gold));color:#07110d;border:0;border-radius:999px;padding:15px;font-weight:800;cursor:pointer;font:inherit;font-size:1rem;box-shadow:0 12px 28px rgba(200,241,105,.25);transition:transform .25s,box-shadow .25s}
+#reviewForm button{background:linear-gradient(135deg,var(--lime),var(--gold));color:#07110d;border:0;border-radius:999px;padding:16px;font-weight:900;letter-spacing:.02em;text-transform:uppercase;cursor:pointer;font:inherit;font-size:1rem;box-shadow:0 12px 28px rgba(200,241,105,.25);transition:transform .25s,box-shadow .25s}
 #reviewForm button:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(200,241,105,.35)}
 #reviewForm button:disabled{opacity:.6;transform:none}
 #reviewMsg{color:var(--lime);margin:0;display:none}
@@ -339,7 +339,7 @@ words.forEach(function(w){
  },55);
 })();
 document.getElementById("yr").textContent=new Date().getFullYear();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);setTimeout(function(){e.target.style.transitionDelay="0s";e.target.style.willChange="auto";},1100);}});},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);setTimeout(function(){e.target.style.transitionDelay="0s";e.target.style.willChange="auto";},1100);}});},{threshold:0,rootMargin:"0px 0px 120px 0px"});
 document.querySelectorAll(".reveal").forEach(function(el){var sib=[].filter.call(el.parentNode.children,function(c){return c.classList&&c.classList.contains("reveal");});el.style.transitionDelay=(sib.indexOf(el)*0.12)+"s";io.observe(el);});
 document.querySelectorAll("[data-count]").forEach(function(el){
  var target=+el.dataset.count,start=null;
