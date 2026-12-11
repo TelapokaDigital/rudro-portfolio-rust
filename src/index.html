@@ -1,91 +1,233 @@
-<!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MD Ratin Ahmed Rudro — Software Developer & Founder</title>
-<meta name="description" content="Portfolio of MD Ratin Ahmed Rudro, software developer and founder Builder of Pashe Achi and Brikho Bazar.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 fill=%27%23070707%27/%3E%3Crect x=%273%27 y=%273%27 width=%276%27 height=%2726%27 fill=%27%23f2f0eb%27/%3E%3Cpath d=%27M9 3h8a7 7 0 0 1 0 14H9z%27 fill=%27%23f97415%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MD Ratin Ahmed Rudro — Developer & Builder</title>
+<meta name="description" content="Portfolio of MD Ratin Ahmed Rudro, a developer and builder from Bangladesh creating web platforms, e-commerce and digital products.">
+<meta name="theme-color" content="#07110d">
+<meta property="og:title" content="MD Ratin Ahmed Rudro — Developer & Builder">
+<meta property="og:description" content="I build web platforms, e-commerce and digital products from Bangladesh.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307110d'/%3E%3Cpath d='M20 46V18h13a10 10 0 0 1 3 19.6L44 46h-9l-7-8h-1v8zM27 25v6h6a3 3 0 0 0 0-6z' fill='%23c8f169'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:#070707;color:#f2f0eb;font-family:'IBM Plex Sans',sans-serif;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:96px 96px;pointer-events:none}
-::selection{background:#f97415;color:#000}
-nav{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:rgba(7,7,7,.72);backdrop-filter:blur(14px);border-bottom:1px solid #262626}
-.logo{font-family:'Bebas Neue';font-size:28px;letter-spacing:2px}.logo span{color:#f97415}
-nav .links{display:flex;gap:26px;font-family:'IBM Plex Mono';font-size:13px}nav a{color:#cfcabf;text-decoration:none}nav a:hover{color:#f97415}
-main{position:relative;max-width:1180px;margin:0 auto;padding:0 5vw}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:90px}
-.kicker{font-family:'IBM Plex Mono';color:#f97415;font-size:14px;margin-bottom:18px}
-h1{font-family:'Bebas Neue';font-weight:400;font-size:clamp(72px,15vw,190px);line-height:.88;letter-spacing:1px}
-h1 .line{display:block;overflow:hidden}h1 .inner{display:block;animation:rise 1.1s cubic-bezier(.16,1,.3,1) both;will-change:transform}h1 .line:nth-child(2) .inner{animation-delay:.12s;color:#8f8a80}
-@keyframes rise{from{transform:translateY(110%)}to{transform:none}}
-.role{margin-top:26px;font-size:clamp(18px,3vw,26px);max-width:640px;color:#cfcabf;line-height:1.5}
-.role b{color:#fff}.badge{display:inline-flex;gap:8px;align-items:center;margin-top:28px;border:1px solid #333;border-radius:999px;padding:9px 16px;font-family:'IBM Plex Mono';font-size:13px;width:fit-content}
-.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.8s infinite}@keyframes pulse{50%{opacity:.25}}
-.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}.btn{padding:15px 26px;border-radius:999px;text-decoration:none;font-weight:600;transition:.25s}
-.btn.primary{background:#f97415;color:#111}.btn{transition:transform .45s cubic-bezier(.16,1,.3,1),background .3s,color .3s,border-color .3s}.btn:hover{transform:translate3d(0,-3px,0) scale(1.03)}.btn:active{transform:scale(.97)}.btn.ghost{border:1px solid #3a3a3a;color:#fff}.btn.ghost:hover{border-color:#f97415;color:#f97415}
-section{padding:110px 0 20px}h2{font-family:'Bebas Neue';font-weight:400;font-size:clamp(44px,8vw,84px);margin-bottom:14px}
-.sub{color:#a49e92;max-width:620px;line-height:1.65;margin-bottom:42px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.card{background:#101010;border:1px solid #262626;border-radius:20px;padding:28px;transition:.3s;position:relative;overflow:hidden}
-.card{transition:transform .5s cubic-bezier(.16,1,.3,1),border-color .5s}.card:hover{transform:translate3d(0,-8px,0) scale(1.015);border-color:#f97415}.card h3{font-size:24px;margin:14px 0 10px}.card p{color:#a49e92;line-height:1.65}
-.tag{font-family:'IBM Plex Mono';font-size:12px;color:#f97415}.card a{color:#fff;text-decoration:none}.card a:hover{color:#f97415}
-.skills{display:flex;flex-wrap:wrap;gap:10px}.skill{border:1px solid #333;border-radius:999px;padding:10px 17px;font-family:'IBM Plex Mono';font-size:13px;transition:.25s}.skill:hover{background:#f97415;color:#111;border-color:#f97415}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:20px}
-.stat{border-top:2px solid #f97415;padding-top:16px}.stat b{font-family:'Bebas Neue';font-weight:400;font-size:52px;display:block}.stat span{color:#a49e92;font-size:14px}
-.contact{padding-bottom:90px}.mail{font-family:'Bebas Neue';font-size:clamp(34px,7vw,72px);color:#fff;text-decoration:none;word-break:break-all}.mail:hover{color:#f97415}
-footer{border-top:1px solid #262626;padding:26px 5vw;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:#8f8a80;font-family:'IBM Plex Mono';font-size:13px;position:relative}
-.reveal{opacity:0;transform:translate3d(0,40px,0);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);will-change:transform,opacity}.reveal.in{opacity:1;transform:none}
-@media(max-width:640px){nav .links{gap:16px}nav .links a:nth-child(2){display:none}section{padding-top:80px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-.grid .card{opacity:0;transform:translate3d(0,36px,0);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),border-color .5s}
-.reveal.in .card{opacity:1;transform:none}.reveal.in .card:nth-child(2){transition-delay:.12s}.reveal.in .card:nth-child(3){transition-delay:.24s}
-.reveal.in .card:hover{transform:translate3d(0,-8px,0) scale(1.015);transition-delay:0s}
-.skill{transition:transform .4s cubic-bezier(.16,1,.3,1),background .3s,color .3s}.skill:hover{transform:translate3d(0,-3px,0) scale(1.05)}
-.hero .role,.hero .badge,.hero .cta,.hero .kicker{animation:fadeUp 1s cubic-bezier(.16,1,.3,1) both}
-.hero .role{animation-delay:.35s}.hero .badge{animation-delay:.5s}.hero .cta{animation-delay:.65s}
-@keyframes fadeUp{from{opacity:0;transform:translate3d(0,24px,0)}to{opacity:1;transform:none}}
-#progress{position:fixed;top:0;left:0;height:3px;background:#f97415;width:0;z-index:20;transform-origin:left}
-.btn{display:inline-flex;align-items:center;gap:9px}.btn svg{width:19px;height:19px;fill:currentColor;flex:none}
-.btn.wa{background:#25d366;color:#06281a;border-color:#25d366}.btn.tg{background:#229ed9;color:#fff;border-color:#229ed9}
-.btn.gh{background:#161b22;color:#fff;border-color:#30363d}.btn.mailbtn{background:#f97415;color:#111;border-color:#f97415}
-.btn.wa:hover,.btn.tg:hover,.btn.gh:hover{filter:brightness(1.1)}
-h1 .ch{display:inline-block;opacity:0;transform:translate3d(0,60%,0) rotate(6deg);animation:chIn .9s cubic-bezier(.16,1,.3,1) forwards}
-@keyframes chIn{to{opacity:1;transform:none}}
-</style></head><body><div id="progress"></div>
-<nav><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true" style="vertical-align:-6px;margin-right:8px"><rect x="3" y="3" width="6" height="26" fill="#f2f0eb"/><path d="M9 3h8a7 7 0 0 1 0 14H9z" fill="#f97415"/><path d="M16 17l8 12h-7l-6-9z" fill="#f2f0eb"/></svg>RUDRO<span>.</span></div><div class="links"><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
-<main>
-<header class="hero">
-<div class="kicker">Bangladesh</div>
-<h1><span class="line"><span class="inner">MD RATIN</span></span><span class="line"><span class="inner">AHMED RUDRO</span></span></h1>
-<p class="role"><b>Software developer &amp; founder.</b> I build web platforms and businesses — from a help platform for people in need to an online plant shop.</p>
-<div class="badge"><span class="dot"></span><span id="status">Available for new projects</span></div>
-<div class="cta"><a class="btn primary" href="#work">See my work</a><a class="btn gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></div>
+:root{--bg:#07110d;--panel:#0d1b15;--panel2:#12241b;--ink:#f2f7ee;--mut:#a9bda9;--lime:#c8f169;--gold:#e8c476;--red:#ff5a4e;--line:rgba(200,241,105,.16);--r:22px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;overflow-x:hidden;line-height:1.55}
+::selection{background:var(--lime);color:#07110d}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+#progress{position:fixed;inset:0 auto auto 0;height:3px;width:0;background:linear-gradient(90deg,var(--lime),var(--gold));z-index:60}
+.glow{position:fixed;width:70vmax;height:70vmax;border-radius:50%;filter:blur(90px);opacity:.28;pointer-events:none;z-index:0}
+.g1{background:#1d5c38;top:-30vmax;right:-25vmax;animation:drift 14s ease-in-out infinite alternate}
+.g2{background:#5c4a1d;bottom:-35vmax;left:-25vmax;animation:drift 18s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-6vmax,5vmax) scale(1.12)}}
+header{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;width:min(1120px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(7,17,13,.72);backdrop-filter:blur(16px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.02em}
+.logo svg{width:36px;height:36px;flex:none}
+nav{display:flex;gap:4px}
+nav a{padding:8px 12px;border-radius:999px;color:var(--mut);font-size:.92rem;transition:.25s}
+nav a:hover{color:var(--ink);background:rgba(200,241,105,.1)}
+.cta{background:var(--lime);color:#07110d!important;font-weight:700}
+main{position:relative;z-index:1;width:min(1120px,calc(100% - 32px));margin:0 auto}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 60px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--lime);font-size:.85rem;letter-spacing:.14em;text-transform:uppercase}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(200,241,105,.15)}}
+h1{font-family:Fraunces,serif;font-weight:900;line-height:.94;letter-spacing:-.02em;font-size:clamp(3.2rem,13vw,8.5rem);margin:26px 0 8px}
+h1 .word{display:block;overflow:hidden}
+h1 .ch{display:inline-block;transform:translateY(110%) rotate(4deg);animation:rise .9s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes rise{to{transform:none}}
+h1 .accent{color:var(--lime);font-style:italic}
+.sub{max-width:620px;color:var(--mut);font-size:clamp(1.02rem,2.6vw,1.25rem);margin-top:18px}
+.sub b{color:var(--ink)}
+.hero-btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 22px;border-radius:999px;font-weight:700;border:1px solid var(--line);transition:transform .25s,background .25s;min-height:48px}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary{background:var(--lime);color:#07110d;border-color:transparent}
+.btn.ghost:hover{background:rgba(200,241,105,.1)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:56px}
+.stat{border:1px solid var(--line);border-radius:var(--r);padding:20px;background:rgba(13,27,21,.65)}
+.stat b{font-family:Fraunces,serif;font-size:clamp(1.7rem,5vw,2.6rem);color:var(--lime);display:block;line-height:1}
+.stat span{color:var(--mut);font-size:.88rem}
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;white-space:nowrap;position:relative;z-index:1}
+.marquee div{display:inline-block;animation:scroll 26s linear infinite;font-family:Fraunces,serif;font-size:1.4rem;color:var(--mut)}
+.marquee b{color:var(--lime);font-weight:600}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:90px 0 10px}
+.kicker{color:var(--lime);letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;font-weight:700}
+h2{font-family:Fraunces,serif;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.05;margin:12px 0 16px}
+.lead{color:var(--mut);max-width:640px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+.reveal.in{opacity:1;transform:none}
+.grid{display:grid;gap:16px;margin-top:36px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}.grid .wide{grid-column:span 2}}
+.card{position:relative;border:1px solid var(--line);border-radius:26px;padding:28px;background:linear-gradient(160deg,var(--panel2),var(--panel));overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:rgba(200,241,105,.45)}
+.card::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(200,241,105,.22),transparent 70%);top:-90px;right:-70px;pointer-events:none}
+.tag{display:inline-block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);border:1px solid rgba(232,196,118,.35);padding:5px 11px;border-radius:999px}
+.card h3{font-family:Fraunces,serif;font-size:1.9rem;margin:16px 0 8px}
+.card p{color:var(--mut)}
+.card .go{display:inline-flex;gap:8px;margin-top:20px;font-weight:700;color:var(--lime)}
+.services{display:grid;gap:14px;margin-top:36px}
+@media(min-width:760px){.services{grid-template-columns:repeat(3,1fr)}}
+.svc{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:rgba(13,27,21,.6)}
+.svc .ic{font-size:1.6rem}
+.svc h3{margin:12px 0 6px;font-size:1.12rem}
+.svc p{color:var(--mut);font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:10px 18px;background:rgba(13,27,21,.6);transition:.25s}
+.chip:hover{background:var(--lime);color:#07110d;transform:translateY(-3px)}
+.about{display:grid;gap:22px;margin-top:10px}
+@media(min-width:760px){.about{grid-template-columns:1.2fr .8fr;align-items:start}}
+.facts{border:1px solid var(--line);border-radius:var(--r);padding:24px;background:rgba(13,27,21,.6)}
+.facts div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.facts div:last-child{border:0}
+.facts span{color:var(--mut)}
+.contact{padding-bottom:40px}
+.contact-box{border:1px solid var(--line);border-radius:30px;padding:clamp(26px,6vw,52px);background:linear-gradient(150deg,#17301f,#0d1b15 60%);text-align:center}
+.contact-box h2{margin-top:0}
+.socials{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.sbtn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;color:#fff;transition:transform .25s;min-height:50px}
+.sbtn:hover{transform:translateY(-3px) scale(1.02)}
+.sbtn svg{width:20px;height:20px;fill:currentColor;flex:none}
+.wa{background:#1faa55}.tg{background:#229ed9}.gh{background:#24292f;border:1px solid rgba(255,255,255,.25)}.em{background:var(--gold);color:#241a05}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px 16px 40px;text-align:center;color:var(--mut);font-size:.92rem}
+@media(max-width:640px){nav a:not(.cta){display:none}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}html{scroll-behavior:auto}.reveal{opacity:1;transform:none}h1 .ch{transform:none}}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+<div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+<header>
+<a class="logo" href="#top" aria-label="Rudro home">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#c8f169"/><path d="M20 46V18h13a10 10 0 0 1 3 19.6L44 46h-9l-7-8h-1v8zM27 25v6h6a3 3 0 0 0 0-6z" fill="#07110d"/></svg>
+Rudro
+</a>
+<nav aria-label="Main">
+<a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a>
+<a class="cta" href="#contact">Let's talk</a>
+</nav>
 </header>
-
-<section id="work" class="reveal"><h2>Selected work</h2><p class="sub">Real products, built end to end — design, code, deployment.</p>
+<main id="top">
+<div class="hero">
+<span class="eyebrow"><span class="dot"></span> Open to building</span>
+<h1 id="name" aria-label="MD Ratin Ahmed Rudro"></h1>
+<p class="sub">Developer &amp; builder from <b>Bangladesh</b>. I create <b>web platforms, e-commerce and digital products</b> — designed beautifully, animated smoothly, and built to grow into real businesses.</p>
+<div class="hero-btns">
+<a class="btn primary" href="#work">See my work ↓</a>
+<a class="btn ghost" href="#contact">Start a project</a>
+</div>
+<div class="stats">
+<div class="stat"><b data-count="3">0</b><span>Products building</span></div>
+<div class="stat"><b data-count="2">0</b><span>Businesses launched</span></div>
+<div class="stat"><b>100%</b><span>Mobile-first design</span></div>
+</div>
+</div>
+</main>
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+<main>
+<section id="work">
+<p class="kicker reveal">Selected work</p>
+<h2 class="reveal">Things I'm<br>building &amp; shipping</h2>
+<p class="lead reveal">Real products with real purpose — help for people who need it, green living for homes, and this portfolio itself.</p>
 <div class="grid">
-<article class="card"><div class="tag">HELP PLATFORM</div><h3><a href="https://pashe-achi-ten.vercel.app" target="_blank" rel="noopener">Pashe Achi</a></h3><p>A Bangla &amp; English platform where people in need post verified help requests with video and documents, and visitors step in to help. Donor, recipient and admin panels.</p></article>
-<article class="card"><div class="tag">E-COMMERCE</div><h3>Brikho Bazar</h3><p>An online plant-selling business — premium branding, product photography and a shop built around one idea: plants and humans, close together.</p></article>
-<article class="card"><div class="tag">TOOLS</div><h3>Cash &amp; Bkash Tracker</h3><p>A simple tracker for group money — who paid, how much, cash or Bkash — so every taka stays accounted for.</p></article>
-</div></section>
-
-<section id="skills" class="reveal"><h2>What I build with</h2><p class="sub">Web, apps and the systems behind them — with security taken seriously.</p>
-<div class="skills"><span class="skill">Rust</span><span class="skill">Axum</span><span class="skill">TypeScript</span><span class="skill">Next.js</span><span class="skill">React</span><span class="skill">Flutter</span><span class="skill">Supabase</span><span class="skill">PostgreSQL</span><span class="skill">Tailwind</span><span class="skill">Vercel</span><span class="skill">GitHub</span><span class="skill">UI Animation</span><span class="skill">OWASP Security</span></div>
-<div class="stats"><div class="stat"><b>2</b><span>Products launched</span></div><div class="stat"><b>100%</b><span>Built &amp; shipped by me</span></div><div class="stat"><b>24/7</b><span>Learning, building, levelling up</span></div></div>
+<article class="card wide reveal">
+<span class="tag">Help platform</span>
+<h3>Pashe Achi — পাশে আছি</h3>
+<p>A Bangla/English platform where people in need can ask for help with video and verified documents, and donors can support them directly. Admin, donor and recipient panels, guest donation, and a design-first mobile experience.</p>
+<a class="go" href="https://pashe-achi-ten.vercel.app" target="_blank" rel="noopener noreferrer">Visit live site →</a>
+</article>
+<article class="card reveal">
+<span class="tag">Plant e-commerce</span>
+<h3>Brikho Bazar</h3>
+<p>A premium plant shop brand — deep green and gold identity, bringing nature closer to homes across Bangladesh.</p>
+</article>
+<article class="card reveal">
+<span class="tag">Portfolio</span>
+<h3>This website</h3>
+<p>A fast, animated, mobile-first portfolio with a geometric identity, smooth motion and secure-by-default engineering.</p>
+</article>
+</div>
 </section>
-
-<section id="about" class="reveal"><h2>About</h2><p class="sub">I'm Rudro — an Electrical Technology student at IMB Polytechnic who fell in love with software. I design it, code it, secure it and ship it. My goal is simple: keep launching products that help real people.</p></section>
-
-<section id="contact" class="contact reveal"><h2>Let's build something</h2><p class="sub">Have an idea, a project, or just want to talk tech?</p>
-<a class="mail" href="mailto:mdratinn@gmail.com">mdratinn@gmail.com</a>
-<div class="cta"><a class="btn mailbtn" href="mailto:mdratinn@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.4L4.2 7h15.6L12 12.4z"/></svg>Email me</a><a class="btn wa" href="https://wa.me/12497023741" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>WhatsApp</a><a class="btn tg" href="https://t.me/+12496671491" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M21.9 4.6 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6L18.5 7c.4-.3-.1-.5-.6-.2L7.6 13.3 3.2 11.9c-1-.3-1-1 .2-1.4l17.3-6.7c.8-.3 1.5.2 1.2.8z"/></svg>Telegram</a><a class="btn gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>GitHub</a></div>
+<section id="services">
+<p class="kicker reveal">What I do</p>
+<h2 class="reveal">Design, build,<br>launch, grow</h2>
+<div class="services">
+<div class="svc reveal"><div class="ic">✦</div><h3>Web platforms</h3><p>Complete websites and platforms — accounts, panels, dashboards and payments-ready flows.</p></div>
+<div class="svc reveal"><div class="ic">◈</div><h3>UI &amp; animation</h3><p>Premium interfaces with smooth, purposeful motion that feels alive on every phone.</p></div>
+<div class="svc reveal"><div class="ic">⬢</div><h3>Brand identity</h3><p>Logos and visual identities with meaning — simple, memorable, built to last.</p></div>
+<div class="svc reveal"><div class="ic">⚑</div><h3>E-commerce</h3><p>Shop experiences that turn visitors into customers, from catalogue to checkout.</p></div>
+<div class="svc reveal"><div class="ic">⛨</div><h3>Security-first</h3><p>Hardened headers, safe defaults and careful handling of user data from day one.</p></div>
+<div class="svc reveal"><div class="ic">➤</div><h3>Launch support</h3><p>Deployment, domains and iteration — shipping fast and improving with real feedback.</p></div>
+</div>
+<div class="chips reveal" aria-label="Skills">
+<span class="chip">Web Development</span><span class="chip">App Development</span><span class="chip">UI Design</span><span class="chip">Animation</span><span class="chip">Brand Identity</span><span class="chip">E-commerce</span><span class="chip">APIs</span><span class="chip">Databases</span><span class="chip">Security</span><span class="chip">SEO</span><span class="chip">Performance</span><span class="chip">Deployment</span>
+</div>
+</section>
+<section id="about">
+<p class="kicker reveal">About</p>
+<h2 class="reveal">A builder,<br>not just a coder</h2>
+<div class="about">
+<p class="lead reveal">I'm MD Ratin Ahmed Rudro — a student and developer who loves turning ideas into shipped products. From a help platform for people in need to a plant business bringing green life to homes, I care about design that feels human, animation that feels alive, and software that earns trust. My goal is simple: keep shipping, keep launching, keep levelling up.</p>
+<div class="facts reveal">
+<div><span>Based in</span><b>Bangladesh</b></div>
+<div><span>Focus</span><b>Web &amp; apps</b></div>
+<div><span>Currently</span><b>Building Pashe Achi</b></div>
+<div><span>Also</span><b>Brikho Bazar</b></div>
+<div><span>Style</span><b>Mobile-first, animated</b></div>
+</div>
+</div>
+</section>
+<section id="contact" class="contact">
+<div class="contact-box reveal">
+<p class="kicker">Contact</p>
+<h2>Let's build<br>something great</h2>
+<p class="lead" style="margin:0 auto">Have an idea, a business, or a project in mind? Message me on any of these — I reply fast.</p>
+<div class="socials">
+<a class="sbtn wa" href="https://wa.me/12497023741" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>WhatsApp</a>
+<a class="sbtn tg" href="https://t.me/+12496671491" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="M21.9 4.4 19 19.1c-.2 1-.8 1.2-1.7.8l-4.6-3.4-2.2 2.1c-.3.3-.5.5-1 .5l.4-4.7 8.5-7.7c.4-.3-.1-.5-.6-.2L7.3 12.9 2.8 11.5c-1-.3-1-1 .2-1.4L20.6 3.3c.8-.3 1.5.2 1.3 1.1z"/></svg>Telegram</a>
+<a class="sbtn gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 2A10 10 0 0 0 2 12c0 4.4 2.9 8.2 6.8 9.5.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A10 10 0 0 0 22 12 10 10 0 0 0 12 2z"/></svg>GitHub</a>
+<a class="sbtn em" href="mailto:mdratinn@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24"><path d="M2 5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zm10 7.4L4.2 6h15.6zM20 8.2l-8 5.9-8-5.9V18h16z"/></svg>mdratinn@gmail.com</a>
+</div>
+</div>
 </section>
 </main>
-<footer><span>© 2026 MD Ratin Ahmed Rudro</span><span>Bangladesh</span></footer>
+<footer>© <span id="yr"></span> MD Ratin Ahmed Rudro · Bangladesh · Designed &amp; built with care</footer>
 <script>
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-let ticking=false;addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{const h=document.documentElement;document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';ticking=false})}},{passive:true});
-document.querySelectorAll('h1 .inner').forEach((el,li)=>{const t=el.textContent;el.textContent='';[...t].forEach((c,i)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c===' '?' ':c;sp.style.animationDelay=(li*0.45+i*0.055)+'s';el.appendChild(sp)})});
-</script></body></html>
+(function(){
+"use strict";
+var words=[["MD Ratin",false],["Ahmed",false],["Rudro",true]];
+var h=document.getElementById("name"),d=0;
+words.forEach(function(w){
+ var line=document.createElement("span");line.className="word"+(w[1]?" accent":"");
+ w[0].split("").forEach(function(c){
+  var s=document.createElement("span");s.className="ch";s.textContent=c===" "?"\u00A0":c;
+  s.style.animationDelay=(d*0.045)+"s";d++;line.appendChild(s);
+ });
+ h.appendChild(line);
+});
+var items="Web Platforms ✦ E-commerce ✦ UI Animation ✦ Brand Identity ✦ Mobile-First ✦ Security-First ✦ ";
+document.getElementById("mq").innerHTML="<b>"+items+"</b>"+items+"<b>"+items+"</b>"+items;
+document.getElementById("yr").textContent=new Date().getFullYear();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(function(el,i){el.style.transitionDelay=(i%3)*0.08+"s";io.observe(el);});
+document.querySelectorAll("[data-count]").forEach(function(el){
+ var target=+el.dataset.count,start=null;
+ function step(t){if(!start)start=t;var p=Math.min((t-start)/1100,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)))+(p===1?"+":"");if(p<1)requestAnimationFrame(step);}
+ requestAnimationFrame(step);
+});
+var bar=document.getElementById("progress");
+addEventListener("scroll",function(){
+ var max=document.documentElement.scrollHeight-innerHeight;
+ bar.style.width=(max>0?(scrollY/max)*100:0)+"%";
+},{passive:true});
+})();
+</script>
+</body>
+</html>

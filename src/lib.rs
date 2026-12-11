@@ -13,8 +13,6 @@ const INDEX_HTML: &str = include_str!("index.html");
 #[derive(Serialize)]
 struct Health {
     status: &'static str,
-    runtime: &'static str,
-    framework: &'static str,
 }
 
 #[derive(Serialize)]
@@ -29,11 +27,7 @@ async fn home() -> Html<&'static str> {
 }
 
 async fn health() -> Json<Health> {
-    Json(Health {
-        status: "ok",
-        runtime: "Rust",
-        framework: "Axum",
-    })
+    Json(Health { status: "ok" })
 }
 
 async fn projects() -> Json<Vec<Project>> {
@@ -49,7 +43,7 @@ async fn projects() -> Json<Vec<Project>> {
             url: None,
         },
         Project {
-            name: "Rust Portfolio",
+            name: "Portfolio Website",
             kind: "Portfolio",
             url: None,
         },
@@ -91,6 +85,5 @@ mod tests {
     async fn health_is_ok() {
         let Json(body) = health().await;
         assert_eq!(body.status, "ok");
-        assert_eq!(body.framework, "Axum");
     }
 }
