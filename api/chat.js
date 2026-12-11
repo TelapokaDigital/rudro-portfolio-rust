@@ -88,6 +88,23 @@ export default async function handler(req, res) {
       data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ||
       "Sorry, ektu problem hocche 😅 WhatsApp e message dio?";
     reply = reply.replace(/\*\*/g, "").replace(/^#+\s/gm, "").trim();
+    // Banglish guard: visitor wrote no Bangla script, reply must not either
+    if (!/[\u0980-\u09FF]/.test(message) && /[\u0980-\u09FF]/.test(reply)) {
+      const r2 = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ role: "user", parts: [{ text: `Rewrite this in Banglish (Bangla words using only English letters, no Bangla script), short and friendly with 1 emoji: ${reply}` }] }],
+            generationConfig: { maxOutputTokens: 120, temperature: 0.5 },
+          }),
+        }
+      );
+      const d2 = await r2.json();
+      const fixed = d2?.candidates?.[0]?.content?.parts?.map((x) => x.text).join("").replace(/\*\*/g, "").trim();
+      if (fixed && !/[\u0980-\u09FF]/.test(fixed)) reply = fixed;
+    }
     return res.status(200).json({ reply, humanMode: false });
   } catch {
     return res.status(200).json({ reply: "Sorry, ektu problem hocche 😅 Abar try koro?" });
