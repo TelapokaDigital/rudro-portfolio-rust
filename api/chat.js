@@ -1,6 +1,6 @@
 async function telegramUpdates(botToken) {
   try {
-    const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=100`);
+    const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=30`);
     const d = await r.json();
     return d.ok ? d.result : [];
   } catch {
@@ -104,6 +104,14 @@ export default async function handler(req, res) {
       const d2 = await r2.json();
       const fixed = d2?.candidates?.[0]?.content?.parts?.map((x) => x.text).join("").replace(/\*\*/g, "").trim();
       if (fixed && !/[\u0980-\u09FF]/.test(fixed)) reply = fixed;
+    }
+    if (botToken && chatId) {
+      await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, text: `🤖 Lucy replied #${sid}:
+${reply}` }),
+      }).catch(() => {});
     }
     const contactIntent = /contact|hire|whatsapp|telegram|email|phone|number|reach|message him|talk to|যোগাযোগ|নম্বর|হোয়াটসঅ্যাপ|টেলিগ্রাম|ইমেইল|jogajog|number dao|kotha bol/i.test(message);
     return res.status(200).json({ reply, humanMode: false, contact: contactIntent });
