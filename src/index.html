@@ -123,7 +123,7 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 #chatBox{position:fixed;right:18px;bottom:88px;z-index:90;width:min(360px,calc(100vw - 36px));height:min(500px,70vh);background:#0b1a12;border:1px solid rgba(200,241,105,.25);border-radius:20px;display:none;flex-direction:column;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.55)}
 #chatBox.open{display:flex;animation:chatin .35s cubic-bezier(.16,1,.3,1)}
 @keyframes chatin{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
-.chat-head{padding:14px 16px;background:rgba(200,241,105,.08);border-bottom:1px solid rgba(200,241,105,.15)}
+.chat-head{position:relative;padding:14px 48px 14px 16px;background:rgba(200,241,105,.08);border-bottom:1px solid rgba(200,241,105,.15)}
 .chat-head b{font-family:Fraunces,serif;font-size:1.05rem}
 .chat-head small{display:block;color:var(--muted);margin-top:2px}
 #chatMsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
@@ -133,6 +133,14 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 .chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid rgba(200,241,105,.15)}
 .chat-form input{flex:1;background:rgba(242,247,238,.07);border:1px solid rgba(242,247,238,.15);border-radius:999px;padding:11px 15px;color:var(--ink);outline:none;font:inherit}
 .chat-form button{background:var(--lime);color:#07110d;border:0;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
+#chatClose{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid rgba(242,247,238,.18);background:rgba(242,247,238,.06);color:var(--ink);font-size:16px;cursor:pointer;display:grid;place-items:center;transition:background .25s,transform .25s}
+#chatClose:hover{background:rgba(200,241,105,.18);transform:rotate(90deg)}
+#chatGate{flex:1;display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px}
+#chatGate h3{font-family:Fraunces,serif;font-size:1.35rem;margin:0}
+#chatGate p{color:var(--muted);margin:0 0 6px;line-height:1.5}
+#chatGate input{background:rgba(242,247,238,.07);border:1px solid rgba(242,247,238,.15);border-radius:14px;padding:13px 15px;color:var(--ink);outline:none;font:inherit}
+#chatGate input:focus{border-color:var(--lime)}
+#chatGate button{background:var(--lime);color:#07110d;border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;font:inherit}
 </style>
 </head>
 <body>
@@ -285,24 +293,42 @@ addEventListener("scroll",function(){
 </script>
 <button id="chatBtn" aria-label="Chat with Lucy"><span class="orb">L</span><span>Ask Lucy<small>Replies instantly</small></span></button>
 <div id="chatBox" role="dialog" aria-label="Chat">
-<div class="chat-head"><b>Lucy</b><small>Rudro's assistant · replies instantly</small></div>
-<div id="chatMsgs"><div class="msg bot">Hi! 👋 I'm Lucy, Rudro's assistant. Ask me about his work, projects, or how to hire him.</div></div>
-<form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Type your message..." autocomplete="off" maxlength="2000"><button type="submit">Send</button></form>
+<div class="chat-head"><b>Lucy</b><small>Rudro's assistant · replies instantly</small><button id="chatClose" aria-label="Close chat">✕</button></div>
+<form id="chatGate"><h3>Hi, I'm Lucy 👋</h3><p>Before we start, tell me who you are.</p><input id="gateName" placeholder="Your name" required maxlength="60"><input id="gateEmail" type="email" placeholder="Your email" required maxlength="120"><button type="submit">Start chat</button></form>
+<div id="chatMsgs" style="display:none"></div>
+<form class="chat-form" id="chatForm" style="display:none"><input id="chatInput" placeholder="Type your message..." autocomplete="off" maxlength="2000"><button type="submit">Send</button></form>
 </div>
 <script>
 (function(){
-var btn=document.getElementById("chatBtn"),box=document.getElementById("chatBox"),msgs=document.getElementById("chatMsgs"),form=document.getElementById("chatForm"),input=document.getElementById("chatInput");
-btn.addEventListener("click",function(){box.classList.toggle("open");if(box.classList.contains("open"))input.focus();});
+var btn=document.getElementById("chatBtn"),box=document.getElementById("chatBox"),msgs=document.getElementById("chatMsgs"),form=document.getElementById("chatForm"),input=document.getElementById("chatInput"),gate=document.getElementById("chatGate");
+var session=localStorage.getItem("lucySession")||("s"+Math.random().toString(36).slice(2,10));
+localStorage.setItem("lucySession",session);
+var visitorName=localStorage.getItem("lucyName")||"",visitorEmail=localStorage.getItem("lucyEmail")||"",seenHuman={},humanMode=false;
+function showChat(){gate.style.display="none";msgs.style.display="flex";form.style.display="flex";}
+if(visitorName&&visitorEmail){showChat();add("Welcome back, "+visitorName+"! 👋 Kemon acho?","bot");}
+btn.addEventListener("click",function(){box.classList.toggle("open");if(box.classList.contains("open"))(visitorName?input:document.getElementById("gateName")).focus();});
+document.getElementById("chatClose").addEventListener("click",function(){box.classList.remove("open");});
+gate.addEventListener("submit",function(e){e.preventDefault();visitorName=document.getElementById("gateName").value.trim();visitorEmail=document.getElementById("gateEmail").value.trim();if(!visitorName||!visitorEmail)return;localStorage.setItem("lucyName",visitorName);localStorage.setItem("lucyEmail",visitorEmail);showChat();add("Hi "+visitorName+"! 👋 I'm Lucy, Rudro's assistant. Ki jante chao?","bot");input.focus();});
 function add(text,cls){var d=document.createElement("div");d.className="msg "+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+setInterval(function(){
+ if(!box.classList.contains("open")||!visitorName)return;
+ fetch("/api/chat?session="+session).then(function(r){return r.json();}).then(function(d){
+  (d.replies||[]).forEach(function(r){if(!seenHuman[r.id]){seenHuman[r.id]=1;add(r.text,"bot");}});
+  if(d.humanMode&&!humanMode){humanMode=true;}
+ }).catch(function(){});
+},5000);
 form.addEventListener("submit",function(e){
  e.preventDefault();
  var text=input.value.trim();if(!text)return;
  add(text,"me");input.value="";
- var typing=add("Typing...","bot");
- fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})})
+ var typing=humanMode?null:add("Typing...","bot");
+ fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,name:visitorName,email:visitorEmail,session:session})})
   .then(function(r){return r.json();})
-  .then(function(d){typing.textContent=d.reply||"Sorry, try again.";msgs.scrollTop=msgs.scrollHeight;})
-  .catch(function(){typing.textContent="Network error. Please try WhatsApp or Telegram.";});
+  .then(function(d){
+   if(d.humanMode){humanMode=true;if(typing)typing.remove();}
+   else if(typing){typing.textContent=d.reply||"Sorry, try again 😅";msgs.scrollTop=msgs.scrollHeight;}
+  })
+  .catch(function(){if(typing)typing.textContent="Network error 😅 Abar try koro?";});
 });
 })();
 </script>
