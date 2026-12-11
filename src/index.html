@@ -178,6 +178,8 @@ img{content-visibility:auto}
 @keyframes reviewin{from{opacity:0;transform:translateX(46px) scale(.94)}to{opacity:1;transform:none}}
 .swipe-hint{color:var(--muted);font-size:.85rem;margin-top:10px;text-align:center;animation:hintmove 1.8s ease-in-out infinite}
 @keyframes hintmove{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
+#reviewForm select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23c8f169' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;cursor:pointer}
+#reviewForm select option{background:#0b1a12;color:#f2f7ee}
 </style>
 </head>
 <body>
@@ -405,9 +407,10 @@ document.getElementById("reviewForm").addEventListener("submit",function(e){
 </script>
 <script>
 (function(){var box=document.querySelector(".reviews"),cards=document.querySelectorAll(".review");
-function center(){var mid=box.getBoundingClientRect().left+box.clientWidth/2,best=null,bd=1e9;
+function center(){var cards=box.querySelectorAll(".review");var mid=box.getBoundingClientRect().left+box.clientWidth/2,best=null,bd=1e9;
 cards.forEach(function(c){var r=c.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-mid);if(d<bd){bd=d;best=c;}});
 cards.forEach(function(c){c.classList.toggle("active",c===best);});}
+window.__centerReviews=center;
 box.addEventListener("scroll",function(){requestAnimationFrame(center);},{passive:true});center();})();
 </script>
 <script>
@@ -422,6 +425,7 @@ fetch("/api/review").then(function(r){return r.json();}).then(function(d){
   card.querySelector("small").textContent=rv.role+" · "+rv.service;
   track.prepend(card);
  });
+ if(window.__centerReviews)setTimeout(window.__centerReviews,60);
 }).catch(function(){});
 </script>
 </body>
