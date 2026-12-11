@@ -350,7 +350,7 @@ addEventListener("scroll",function(){
 var btn=document.getElementById("chatBtn"),box=document.getElementById("chatBox"),msgs=document.getElementById("chatMsgs"),form=document.getElementById("chatForm"),input=document.getElementById("chatInput"),gate=document.getElementById("chatGate");
 var session=localStorage.getItem("lucySession")||("s"+Math.random().toString(36).slice(2,10));
 localStorage.setItem("lucySession",session);
-var visitorName=localStorage.getItem("lucyName")||"",visitorEmail=localStorage.getItem("lucyEmail")||"",seenHuman={},humanMode=false;
+var visitorName=localStorage.getItem("lucyName")||"",visitorEmail=localStorage.getItem("lucyEmail")||"",seenHuman=JSON.parse(localStorage.getItem("lucySeen")||"{}"),humanMode=false;
 function showChat(){gate.style.display="none";msgs.style.display="flex";form.style.display="flex";}
 if(visitorName&&visitorEmail){showChat();add("Welcome back, "+visitorName+"! 👋 Kemon acho?","bot");}
 btn.addEventListener("click",function(){box.classList.toggle("open");document.body.classList.toggle("chat-open",box.classList.contains("open"));if(box.classList.contains("open"))(visitorName?input:document.getElementById("gateName")).focus();});
@@ -361,7 +361,7 @@ function addContactButtons(){var w=document.createElement("div");w.className="ch
 setInterval(function(){
  if(!box.classList.contains("open")||!visitorName)return;
  fetch("/api/chat?session="+session).then(function(r){return r.json();}).then(function(d){
-  (d.replies||[]).forEach(function(r){if(!seenHuman[r.id]){seenHuman[r.id]=1;add(r.text,"bot");}});
+  (d.replies||[]).forEach(function(r){if(!seenHuman[r.id]){seenHuman[r.id]=1;localStorage.setItem("lucySeen",JSON.stringify(seenHuman));add(r.text,"bot");}});
   if(d.humanMode&&!humanMode){humanMode=true;}
  }).catch(function(){});
 },1200);
