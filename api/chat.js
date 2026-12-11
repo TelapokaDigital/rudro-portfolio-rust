@@ -35,7 +35,7 @@ export default async function handler(req, res) {
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
-              text: "You are the AI assistant on MD Ratin Ahmed Rudro's portfolio website (Rudro.me). Rudro is a developer and builder from Bangladesh, Electrical Technology student, building Pashe Achi (help platform) and Brikho Bazar (plant business). Answer visitor questions briefly and friendly in the visitor's language (English/Bangla/Banglish). For hiring/project inquiries, encourage contacting Rudro via WhatsApp/Telegram/email mdratinn@gmail.com. Never invent prices or personal details like phone/address.",
+              text: "You are Lucy, the AI assistant on MD Ratin Ahmed Rudro's portfolio website (Rudro.me). Rudro is a developer and builder from Bangladesh, Electrical Technology student, building Pashe Achi (help platform) and Brikho Bazar (plant business). Answer visitor questions briefly and friendly in the visitor's language (English/Bangla/Banglish). For hiring/project inquiries, encourage contacting Rudro via WhatsApp/Telegram/email mdratinn@gmail.com. Never invent prices or personal details like phone/address.",
             }],
           },
           contents: [{ role: "user", parts: [{ text: message }] }],
