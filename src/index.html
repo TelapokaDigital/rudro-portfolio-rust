@@ -141,6 +141,12 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 #chatGate input{background:rgba(242,247,238,.07);border:1px solid rgba(242,247,238,.15);border-radius:14px;padding:13px 15px;color:var(--ink);outline:none;font:inherit}
 #chatGate input:focus{border-color:var(--lime)}
 #chatGate button{background:var(--lime);color:#07110d;border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;font:inherit}
+.chat-actions{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start;max-width:92%}
+.chat-actions a{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;font-size:.86rem;font-weight:700;text-decoration:none;color:#fff;transition:transform .25s}
+.chat-actions a:hover{transform:translateY(-2px)}
+.chat-actions .wa{background:#22c55e}.chat-actions .tg{background:#229ed9}.chat-actions .gh{background:#24292f;border:1px solid rgba(255,255,255,.2)}.chat-actions .em{background:#f59e0b;color:#07110d}
+body.chat-open{overflow:hidden}
+@media(max-width:640px){#chatBox{left:10px;right:10px;width:auto}}
 </style>
 </head>
 <body>
@@ -306,10 +312,11 @@ localStorage.setItem("lucySession",session);
 var visitorName=localStorage.getItem("lucyName")||"",visitorEmail=localStorage.getItem("lucyEmail")||"",seenHuman={},humanMode=false;
 function showChat(){gate.style.display="none";msgs.style.display="flex";form.style.display="flex";}
 if(visitorName&&visitorEmail){showChat();add("Welcome back, "+visitorName+"! 👋 Kemon acho?","bot");}
-btn.addEventListener("click",function(){box.classList.toggle("open");if(box.classList.contains("open"))(visitorName?input:document.getElementById("gateName")).focus();});
-document.getElementById("chatClose").addEventListener("click",function(){box.classList.remove("open");});
+btn.addEventListener("click",function(){box.classList.toggle("open");document.body.classList.toggle("chat-open",box.classList.contains("open"));if(box.classList.contains("open"))(visitorName?input:document.getElementById("gateName")).focus();});
+document.getElementById("chatClose").addEventListener("click",function(){box.classList.remove("open");document.body.classList.remove("chat-open");box.style.bottom="";box.style.height="";});
 gate.addEventListener("submit",function(e){e.preventDefault();visitorName=document.getElementById("gateName").value.trim();visitorEmail=document.getElementById("gateEmail").value.trim();if(!visitorName||!visitorEmail)return;localStorage.setItem("lucyName",visitorName);localStorage.setItem("lucyEmail",visitorEmail);showChat();add("Hi "+visitorName+"! 👋 I'm Lucy, Rudro's assistant. Ki jante chao?","bot");input.focus();});
 function add(text,cls){var d=document.createElement("div");d.className="msg "+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function addContactButtons(){var w=document.createElement("div");w.className="chat-actions";w.innerHTML='<a class="wa" href="https://wa.me/12497023741" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="tg" href="https://t.me/+12496671491" target="_blank" rel="noopener noreferrer">Telegram</a><a class="gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener noreferrer">GitHub</a><a class="em" href="mailto:mdratinn@gmail.com">Email</a>';msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight;}
 setInterval(function(){
  if(!box.classList.contains("open")||!visitorName)return;
  fetch("/api/chat?session="+session).then(function(r){return r.json();}).then(function(d){
@@ -317,7 +324,7 @@ setInterval(function(){
   if(d.humanMode&&!humanMode){humanMode=true;}
  }).catch(function(){});
 },5000);
-if(window.visualViewport){var fitChat=function(){var vv=window.visualViewport;var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);box.style.bottom=(88+kb)+"px";box.style.height=Math.min(500,vv.height-110)+"px";msgs.scrollTop=msgs.scrollHeight;};window.visualViewport.addEventListener("resize",fitChat);window.visualViewport.addEventListener("scroll",fitChat);}
+if(window.visualViewport){var fitChat=function(){if(!box.classList.contains("open"))return;var vv=window.visualViewport;var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);if(kb>80){box.style.bottom=(kb+8)+"px";box.style.height=(vv.height-16)+"px";}else{box.style.bottom="88px";box.style.height="";}msgs.scrollTop=msgs.scrollHeight;};window.visualViewport.addEventListener("resize",fitChat);window.visualViewport.addEventListener("scroll",fitChat);input.addEventListener("focus",function(){setTimeout(fitChat,80);setTimeout(fitChat,350);});input.addEventListener("blur",function(){setTimeout(fitChat,120);});}
 form.addEventListener("submit",function(e){
  e.preventDefault();
  var text=input.value.trim();if(!text)return;
@@ -327,7 +334,7 @@ form.addEventListener("submit",function(e){
   .then(function(r){return r.json();})
   .then(function(d){
    if(d.humanMode){humanMode=true;if(typing)typing.remove();}
-   else if(typing){typing.textContent=d.reply||"Sorry, try again 😅";msgs.scrollTop=msgs.scrollHeight;}
+   else if(typing){typing.textContent=d.reply||"Sorry, try again 😅";msgs.scrollTop=msgs.scrollHeight;if(d.contact)addContactButtons();}
   })
   .catch(function(){if(typing)typing.textContent="Network error 😅 Abar try koro?";});
 });

@@ -105,7 +105,8 @@ export default async function handler(req, res) {
       const fixed = d2?.candidates?.[0]?.content?.parts?.map((x) => x.text).join("").replace(/\*\*/g, "").trim();
       if (fixed && !/[\u0980-\u09FF]/.test(fixed)) reply = fixed;
     }
-    return res.status(200).json({ reply, humanMode: false });
+    const contactIntent = /contact|hire|whatsapp|telegram|email|phone|number|reach|message him|talk to|যোগাযোগ|নম্বর|হোয়াটসঅ্যাপ|টেলিগ্রাম|ইমেইল|jogajog|number dao|kotha bol/i.test(message);
+    return res.status(200).json({ reply, humanMode: false, contact: contactIntent });
   } catch {
     return res.status(200).json({ reply: "Sorry, ektu problem hocche 😅 Abar try koro?" });
   }
