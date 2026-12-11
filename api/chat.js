@@ -14,7 +14,7 @@ function humanReplies(updates, session, chatId) {
     const m = u.message;
     if (!m || String(m.chat.id) !== String(chatId) || !m.text) continue;
     const replied = m.reply_to_message?.text || "";
-    if (replied.includes(`#${session}`)) replies.push({ id: m.message_id, text: m.text });
+    if (replied.includes(`#${session}`)) replies.push({ id: m.message_id, text: m.text, date: m.date });
   }
   return replies;
 }
@@ -24,7 +24,7 @@ function humanState(updates, session, chatId) {
   const last = all[all.length - 1];
   const aiBackOn = last && /^\/(ai|lucy)\b/i.test(last.text.trim());
   return {
-    humanMode: all.length > 0 && !aiBackOn,
+    humanMode: all.length > 0 && !aiBackOn && Date.now() / 1000 - (last?.date || 0) < 300,
     replies: all.filter((r) => !/^\/(ai|lucy)\b/i.test(r.text.trim())),
   };
 }
