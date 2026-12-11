@@ -126,7 +126,7 @@ RULES:
       if (fixed && !/[\u0980-\u09FF]/.test(fixed)) reply = fixed;
     }
     if (botToken && chatId) {
-      await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: chatId, text: `🤖 Lucy replied #${sid}:
