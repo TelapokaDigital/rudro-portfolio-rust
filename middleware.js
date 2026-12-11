@@ -33,7 +33,7 @@ export default async function middleware(req) {
         <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 0%,rgba(200,241,105,.14),transparent 70%),#07110d;color:#f2f7ee;font-family:"Space Grotesk",system-ui;text-align:center;padding:24px;overflow:hidden}
                 .card{position:relative;background:rgba(13,27,21,.72);border:1px solid rgba(200,241,105,.25);border-radius:28px;padding:40px 36px 36px;max-width:440px;width:100%;backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(0,0,0,.5);animation:rise .8s cubic-bezier(.16,1,.3,1) both}
         @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
-        .logo{font-family:Fraunces,serif;font-weight:900;font-size:1.5rem}.logo i{color:#c8f169}.logo b{color:#e8c476}
+        .logo{font-family:Fraunces,serif;font-weight:900;font-size:1.5rem}.logo i{color:#c8f169;font-style:italic}.logo b{color:#e8c476;display:inline-block;animation:dotpulse 1.6s ease-in-out infinite}@keyframes dotpulse{0%,100%{transform:scale(1);text-shadow:0 0 0 rgba(232,196,118,0)}50%{transform:scale(1.45);text-shadow:0 0 14px rgba(232,196,118,.9)}}
         .icon{width:96px;height:96px;margin:22px auto 8px;border-radius:50%;background:#c8f169;display:grid;place-items:center;box-shadow:0 18px 40px rgba(200,241,105,.28);animation:bounce 1.8s ease-in-out infinite}.icon svg{width:46px;height:46px}
         @keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(6deg)}}
         h1{font-family:Fraunces,serif;font-size:clamp(1.7rem,7vw,2.05rem);line-height:1.15;margin:6px 0 12px;overflow-wrap:break-word}h1 i{color:#c8f169}
