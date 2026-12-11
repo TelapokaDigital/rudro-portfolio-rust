@@ -12,14 +12,21 @@ export default async function handler(req, res) {
       for (const u of d.result || []) {
         const m = u.message;
         if (!m || String(m.chat.id) !== String(chatId) || !m.text) continue;
-        if (!/^\/approve\b/i.test(m.text.trim())) continue;
+        const cmd = m.text.trim().match(/^\/(approve|delete)\b/i);
+        if (!cmd) continue;
         const src = m.reply_to_message?.text || "";
         const name = (src.match(/👤 (.+?)(?: \((.+?)\))?\n/) || [])[1];
         const role = (src.match(/👤 .+? \((.+?)\)\n/) || [])[1] || "Visitor";
         const stars = (src.match(/(⭐+) · (.+)/) || [])[1]?.length || 5;
         const service = (src.match(/⭐+ · (.+)/) || [])[1] || "General";
         const text = (src.match(/"([\s\S]+?)"/) || [])[1];
-        if (name && text) reviews.push({ id: m.message_id, name, role, stars, service, text });
+        if (name && text) {
+          const key = m.reply_to_message.message_id;
+          const existing = reviews.findIndex((r) => r.key === key);
+          if (existing >= 0) reviews.splice(existing, 1);
+          if (cmd[1].toLowerCase() === "approve")
+            reviews.push({ id: m.message_id, key, name, role, stars, service, text });
+        }
       }
       return res.status(200).json({ reviews: reviews.reverse() });
     } catch {
@@ -40,7 +47,7 @@ export default async function handler(req, res) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: `⭐ New review for Rudro.me\n👤 ${name}${role ? ` (${role})` : ""}\n${stars} · ${service || "General"}\n\n"${text}"\n\n🌍 ${city ? city + ", " : ""}${country}\n🔌 IP: ${ip}\n\n↩️ Reply /approve to publish · ignore to reject`,
+        text: `⭐ New review for Rudro.me\n👤 ${name}${role ? ` (${role})` : ""}\n${stars} · ${service || "General"}\n\n"${text}"\n\n🌍 ${city ? city + ", " : ""}${country}\n🔌 IP: ${ip}\n\n↩️ Reply /approve to publish · /delete to remove · ignore to reject`,
       }),
     }).catch(() => {});
   }
