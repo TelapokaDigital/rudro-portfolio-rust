@@ -408,6 +408,20 @@ cards.forEach(function(c){var r=c.getBoundingClientRect(),d=Math.abs(r.left+r.wi
 cards.forEach(function(c){c.classList.toggle("active",c===best);});}
 box.addEventListener("scroll",function(){requestAnimationFrame(center);},{passive:true});center();})();
 </script>
+<script>
+fetch("/api/review").then(function(r){return r.json();}).then(function(d){
+ var track=document.getElementById("reviewList");
+ (d.reviews||[]).forEach(function(rv){
+  var card=document.createElement("div");card.className="review";
+  card.innerHTML='<div class="stars"></div><p></p><b></b><small></small>';
+  card.querySelector(".stars").textContent="★★★★★".slice(0,rv.stars);
+  card.querySelector("p").textContent=rv.text;
+  card.querySelector("b").textContent=rv.name;
+  card.querySelector("small").textContent=rv.role+" · "+rv.service;
+  track.prepend(card);
+ });
+}).catch(function(){});
+</script>
 </body>
 </html>
 
