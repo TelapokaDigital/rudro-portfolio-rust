@@ -19,12 +19,24 @@ export default async function middleware(req) {
     }
     if (blocked) {
       return new Response(
-        `<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocked 🌚</title>
-        <style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#07110d;color:#f2f7ee;font-family:system-ui;text-align:center;padding:24px}
-        .moon{font-size:110px;animation:bounce 1.6s ease-in-out infinite}@keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-24px) rotate(6deg)}}
-        h1{font-size:2.2rem;margin:10px 0}p{color:#9db8a4;line-height:1.6}</style></head>
-        <body><div><div class="moon">🌚</div><h1>Oops! You're blocked</h1>
-        <p>Rudro has blocked your IP from Rudro.me.<br>Think it's a mistake? Beg nicely on Telegram 😄</p></div></body></html>`,
+        `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocked 🌚 · Rudro.me</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+        <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(600px 400px at 50% 0%,rgba(200,241,105,.14),transparent 70%),#07110d;color:#f2f7ee;font-family:"Space Grotesk",system-ui;text-align:center;padding:24px;overflow:hidden}
+        .stars{position:fixed;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff8,transparent),radial-gradient(1.5px 1.5px at 80% 20%,#fff6,transparent),radial-gradient(2px 2px at 65% 75%,#fff5,transparent),radial-gradient(1.5px 1.5px at 35% 85%,#fff6,transparent),radial-gradient(1.5px 1.5px at 90% 60%,#fff5,transparent)}
+        .card{position:relative;background:rgba(13,27,21,.72);border:1px solid rgba(200,241,105,.25);border-radius:28px;padding:44px 34px;max-width:460px;backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(0,0,0,.5);animation:rise .8s cubic-bezier(.16,1,.3,1) both}
+        @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+        .logo{font-family:Fraunces,serif;font-weight:900;font-size:1.5rem}.logo i{color:#c8f169}.logo b{color:#e8c476}
+        .moon{font-size:104px;line-height:1.15;animation:bounce 1.8s ease-in-out infinite;filter:drop-shadow(0 18px 30px rgba(232,196,118,.25))}
+        @keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(6deg)}}
+        h1{font-family:Fraunces,serif;font-size:2.4rem;margin:8px 0 10px}h1 i{color:#c8f169}
+        p{color:#9db8a4;line-height:1.65;margin:0 0 8px}.ip{display:inline-block;margin:12px 0 20px;padding:7px 14px;border:1px dashed rgba(232,196,118,.5);border-radius:999px;color:#e8c476;font-size:.9rem}
+        a.btn{display:inline-block;background:linear-gradient(135deg,#c8f169,#e8c476);color:#07110d;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 14px 32px rgba(200,241,105,.25)}
+        @media(prefers-reduced-motion:reduce){.moon,.card{animation:none}}</style></head>
+        <body><div class="stars"></div><div class="card"><div class="logo">Rudro<b>.</b><i>me</i></div>
+        <div class="moon">🌚</div><h1>Oops! You're <i>blocked</i></h1>
+        <p>Rudro has blocked your IP from this site.<br>Think it's a mistake? Beg nicely 😄</p>
+        <div class="ip">Your IP: ${ip}</div><br>
+        <a class="btn" href="https://t.me/+12496671491">Beg on Telegram</a></div></body></html>`,
         { status: 403, headers: { "Content-Type": "text/html; charset=utf-8" } }
       );
     }
