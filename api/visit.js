@@ -7,13 +7,14 @@ export default async function handler(req, res) {
   const country = req.headers["x-vercel-ip-country"] || "Unknown";
   const city = req.headers["x-vercel-ip-city"] ? decodeURIComponent(req.headers["x-vercel-ip-city"]) : "";
   const ua = req.headers["user-agent"] || "";
+  const ip = (req.headers["x-forwarded-for"] || "").split(",")[0].trim() || "Unknown";
   const device = /Mobile|Android|iPhone/i.test(ua) ? "📱 Mobile" : "💻 Desktop";
   await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: chatId,
-      text: `👀 New visitor on Rudro.me\n🌍 ${city ? city + ", " : ""}${country}\n${device}\n📄 Page: ${page || "/"}${ref ? `\n🔗 From: ${ref}` : ""}`,
+      text: `👀 New visitor on Rudro.me\n🌍 ${city ? city + ", " : ""}${country}\n${device}\n🔌 IP: ${ip}\n📄 Page: ${page || "/"}${ref ? `\n🔗 From: ${ref}` : ""}`,
     }),
   }).catch(() => {});
   return res.status(200).json({ ok: true });
