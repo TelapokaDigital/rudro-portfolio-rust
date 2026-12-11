@@ -27,15 +27,15 @@ export default async function middleware(req) {
         .logo{font-family:Fraunces,serif;font-weight:900;font-size:1.5rem}.logo i{color:#c8f169}.logo b{color:#e8c476}
         .icon{width:96px;height:96px;margin:22px auto 8px;border-radius:50%;background:linear-gradient(135deg,#c8f169,#e8c476);display:grid;place-items:center;box-shadow:0 18px 40px rgba(200,241,105,.28);animation:bounce 1.8s ease-in-out infinite}.icon svg{width:46px;height:46px}
         @keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(6deg)}}
-        h1{font-family:Fraunces,serif;font-size:2.05rem;line-height:1.15;margin:6px 0 12px}h1 i{color:#c8f169}
-        p{color:#9db8a4;line-height:1.65;margin:0 0 8px}.ip{display:inline-block;margin:14px 0 22px;padding:7px 14px;border:1px dashed rgba(232,196,118,.5);border-radius:999px;color:#e8c476;font-size:.9rem}
+        h1{font-family:Fraunces,serif;font-size:clamp(1.7rem,7vw,2.05rem);line-height:1.15;margin:6px 0 12px;overflow-wrap:break-word}h1 i{color:#c8f169}
+        p{color:#9db8a4;line-height:1.65;margin:0 0 8px;overflow-wrap:break-word}.ip{display:inline-block;margin:14px 0 22px;padding:7px 14px;border:1px dashed rgba(232,196,118,.5);border-radius:999px;color:#e8c476;font-size:.9rem}
         a.btn{display:block;background:linear-gradient(135deg,#c8f169,#e8c476);color:#07110d;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 14px 32px rgba(200,241,105,.25)}
         @media(prefers-reduced-motion:reduce){.icon,.card{animation:none}}</style></head>
         <body><div class="card"><div class="logo">Rudro<b>.</b><i>me</i></div>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#07110d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div><h1>Oops! You're <i>blocked</i></h1>
-        <p>Rudro has blocked your IP from this site.<br>Think it's a mistake? Beg nicely 😄</p>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#07110d" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h1>Nice try, <i>champ</i> 😏</h1>
+        <p>You're blocked from Rudro.me. No entry, no VIP pass.<br>Think it's a mistake? Beg nicely, maybe Rudro forgives you 😄</p>
         <div class="ip">Your IP: ${ip}</div><br>
-        <a class="btn" href="https://t.me/+12496671491">Beg on Telegram</a></div></body></html>`,
+        <a class="btn" href="https://t.me/+12496671491">Beg for forgiveness</a></div></body></html>`,
         { status: 403, headers: { "Content-Type": "text/html; charset=utf-8" } }
       );
     }
