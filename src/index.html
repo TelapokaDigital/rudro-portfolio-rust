@@ -154,6 +154,15 @@ body.chat-open{overflow:hidden}
 .card .shot{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:16px;border:1px solid rgba(242,247,238,.12);background:rgba(242,247,238,.05)}
 .card .demo{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:var(--lime);color:#07110d;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;transition:transform .25s}
 .card .demo:hover{transform:translateY(-2px)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.review{background:rgba(242,247,238,.05);border:1px solid rgba(242,247,238,.1);border-radius:20px;padding:22px}
+.review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
+.review p{color:var(--ink);line-height:1.6;margin:0 0 16px}
+.review b{display:block}.review small{color:var(--muted)}
+#reviewForm{margin-top:26px;background:rgba(200,241,105,.06);border:1px solid rgba(200,241,105,.2);border-radius:20px;padding:24px;display:grid;gap:12px}
+#reviewForm input,#reviewForm textarea,#reviewForm select{background:rgba(7,17,13,.6);border:1px solid rgba(242,247,238,.15);border-radius:14px;padding:13px 15px;color:var(--ink);font:inherit;outline:none;width:100%}
+#reviewForm button{background:var(--lime);color:#07110d;border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;font:inherit}
+#reviewMsg{color:var(--lime);margin:0;display:none}
 </style>
 </head>
 <body>
@@ -248,6 +257,22 @@ body.chat-open{overflow:hidden}
 <div class="pillar reveal"><span>02 · Design</span><h3>Human &amp; beautiful</h3><p>Premium, simple design with smooth animation, judged on mobile where real users live.</p></div>
 <div class="pillar reveal"><span>03 · Grow</span><h3>Level up daily</h3><p>Every project teaches something new. I learn fast, fix fast, and come back stronger.</p></div>
 </div>
+</section>
+<section id="reviews">
+<p class="kicker reveal">Reviews</p>
+<h2 class="reveal">What people<br>say about me</h2>
+<div class="reviews" id="reviewList">
+<div class="review reveal"><div class="stars">★★★★★</div><p>Worked with Rudro or visited his projects? Your review could be the first one here.</p><b>Your name</b><small>Be the first reviewer</small></div>
+</div>
+<form id="reviewForm">
+<h3 style="margin:0;font-family:Fraunces,serif;font-size:1.3rem">Leave a review ⭐</h3>
+<input id="rvName" placeholder="Your name" required maxlength="60">
+<input id="rvRole" placeholder="Your role / company (optional)" maxlength="80">
+<select id="rvRating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Great</option><option value="3">★★★ Good</option><option value="2">★★ Okay</option><option value="1">★ Poor</option></select>
+<textarea id="rvText" placeholder="Write your review..." required maxlength="1000" rows="4"></textarea>
+<button type="submit">Submit review</button>
+<p id="reviewMsg">Thank you! Your review was sent to Rudro for approval. ✨</p>
+</form>
 </section>
 <section id="contact" class="contact">
 <div class="contact-box reveal">
@@ -349,6 +374,15 @@ form.addEventListener("submit",function(e){
 })();
 </script>
 <script>if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer})}).catch(function(){});}</script>
+<script>
+document.getElementById("reviewForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ var btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Sending...";
+ fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("rvName").value.trim(),role:document.getElementById("rvRole").value.trim(),rating:document.getElementById("rvRating").value,text:document.getElementById("rvText").value.trim()})})
+ .then(function(){document.getElementById("reviewMsg").style.display="block";btn.textContent="Submitted ✓";e.target.reset();})
+ .catch(function(){btn.disabled=false;btn.textContent="Submit review";});
+});
+</script>
 </body>
 </html>
 
