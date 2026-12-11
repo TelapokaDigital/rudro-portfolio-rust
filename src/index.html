@@ -339,7 +339,7 @@ words.forEach(function(w){
  },55);
 })();
 document.getElementById("yr").textContent=new Date().getFullYear();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);setTimeout(function(){e.target.style.transitionDelay="0s";e.target.style.willChange="auto";},1100);}});},{threshold:0,rootMargin:"0px 0px 120px 0px"});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);setTimeout(function(){e.target.style.transitionDelay="0s";e.target.style.willChange="auto";},1100);}});},{threshold:.15,rootMargin:"0px 0px -8% 0px"});
 document.querySelectorAll(".reveal").forEach(function(el){var sib=[].filter.call(el.parentNode.children,function(c){return c.classList&&c.classList.contains("reveal");});el.style.transitionDelay=(sib.indexOf(el)*0.12)+"s";io.observe(el);});
 document.querySelectorAll("[data-count]").forEach(function(el){
  var target=+el.dataset.count,start=null;
