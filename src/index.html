@@ -154,11 +154,11 @@ body.chat-open{overflow:hidden}
 .card .shot{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:16px;border:1px solid rgba(242,247,238,.12);background:rgba(242,247,238,.05)}
 .card .demo{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:var(--lime);color:#07110d;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;transition:transform .25s}
 .card .demo:hover{transform:translateY(-2px)}
-.reviews{overflow:hidden;margin-top:28px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.review-track{display:flex;gap:16px;width:max-content;animation:reviewswap 26s ease-in-out infinite alternate}
-.review-track:hover{animation-play-state:paused}
-@keyframes reviewswap{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw - 48px))}}
-.review{min-width:min(320px,82vw)}
+.reviews{overflow-x:auto;margin-top:28px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+.reviews::-webkit-scrollbar{display:none}
+.review-track{display:flex;gap:14px;width:max-content}
+.review{min-width:min(260px,78vw);max-width:260px;scroll-snap-align:start;padding:18px}
+.review p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem}
 .review{background:rgba(242,247,238,.05);border:1px solid rgba(242,247,238,.1);border-radius:20px;padding:22px}
 .review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
 .review p{color:var(--ink);line-height:1.6;margin:0 0 16px}
@@ -205,7 +205,7 @@ img{content-visibility:auto}
 <p class="lead reveal">Real products with real purpose — help for people who need it, green living for homes, and this portfolio itself.</p>
 <div class="grid">
 <article class="card wide reveal">
-<img class="shot" loading="lazy" alt="Pashe Achi live site screenshot" src="https://image.thum.io/get/width/900/crop/600/https://pashe-achi-ten.vercel.app"><span class="tag">Help platform</span>
+<span class="tag">Help platform</span>
 <h3>Pashe Achi — পাশে আছি</h3>
 <p>A Bangla/English platform where people in need can ask for help with video and verified documents, and donors can support them directly. Admin, donor and recipient panels, guest donation, and a design-first mobile experience.</p>
 <a class="demo" href="https://pashe-achi-ten.vercel.app" target="_blank" rel="noopener noreferrer">▶ Live demo</a>
@@ -216,7 +216,7 @@ img{content-visibility:auto}
 <p>A premium plant shop brand — deep green and gold identity, bringing nature closer to homes across Bangladesh.</p>
 </article>
 <article class="card reveal">
-<img class="shot" loading="lazy" alt="This portfolio screenshot" src="https://image.thum.io/get/width/900/crop/600/https://rudro-portfolio-rust.vercel.app"><span class="tag">Portfolio</span>
+<span class="tag">Portfolio</span>
 <h3>This website</h3>
 <p>A fast, animated, mobile-first portfolio with a geometric identity, smooth motion and secure-by-default engineering.</p><a class="demo" href="#top">▶ You are here</a>
 </article>
