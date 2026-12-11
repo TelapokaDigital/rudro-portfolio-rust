@@ -50,16 +50,14 @@ export default async function handler(req, res) {
 
   // If Rudro already replied from Telegram, AI stops for this chat
   const updatesPromise = botToken && chatId ? telegramUpdates(botToken) : Promise.resolve([]);
-  if (botToken && chatId) {
-    fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+  const visitorSend = botToken && chatId ? fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
         text: `💬 Portfolio chat #${sid}\n👤 ${name || "Visitor"}${email ? `\n📧 ${email}` : ""}\n\n${message}\n\n↩️ Reply to take over · reply /ai to give chat back to Lucy`,
       }),
-    }).catch(() => {});
-  }
+    }).catch(() => {}) : Promise.resolve();
 
   if (!geminiKey)
     return res.status(200).json({ reply: "Thanks for your message! 😊 Rudro will get back to you soon." });
@@ -126,12 +124,12 @@ RULES:
       if (fixed && !/[\u0980-\u09FF]/.test(fixed)) reply = fixed;
     }
     if (botToken && chatId) {
-      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      await Promise.all([visitorSend, fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ chat_id: chatId, text: `🤖 Lucy replied #${sid}:
 ${reply}` }),
-      }).catch(() => {});
+      }).catch(() => {})]);
     }
     const contactIntent = /contact|hire|whatsapp|telegram|email|phone|number|reach|message him|talk to|যোগাযোগ|নম্বর|হোয়াটসঅ্যাপ|টেলিগ্রাম|ইমেইল|jogajog|number dao|kotha bol/i.test(message);
     return res.status(200).json({ reply, humanMode: false, contact: contactIntent });
