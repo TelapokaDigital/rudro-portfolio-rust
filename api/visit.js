@@ -1,3 +1,4 @@
+async function geo(ip){try{const r=await fetch(`http://ip-api.com/json/${ip}?fields=status,country,regionName,city,district,zip,lat,lon,isp,org`);const g=await r.json();if(g.status!=="success")return "";return `\n📍 ${[g.city,g.district,g.regionName,g.zip,g.country].filter(Boolean).join(", ")}\n🗺️ https://maps.google.com/?q=${g.lat},${g.lon}\n🏢 ${g.isp||g.org||""}`;}catch{return "";}}
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ ok: false });
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
@@ -14,7 +15,7 @@ export default async function handler(req, res) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: chatId,
-      text: `👀 New visitor on Rudro.me\n🌍 ${city ? city + ", " : ""}${country}\n${device}\n🔌 IP: ${ip}\n📄 Page: ${page || "/"}${ref ? `\n🔗 From: ${ref}` : ""}\n\n🚫 Block: /block ${ip} · Unblock: /unblock ${ip}`,
+      text: `👀 New visitor on Rudro.me\n🌍 ${city ? city + ", " : ""}${country}\n${device}\n🔌 IP: ${ip}${await geo(ip)}\n📄 Page: ${page || "/"}${ref ? `\n🔗 From: ${ref}` : ""}\n\n🚫 Block: /block ${ip} · Unblock: /unblock ${ip}`,
     }),
   }).catch(() => {});
   return res.status(200).json({ ok: true });

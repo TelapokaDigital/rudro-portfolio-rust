@@ -395,7 +395,8 @@ form.addEventListener("submit",function(e){
 });
 })();
 </script>
-<script>if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer})}).catch(function(){});}</script>
+<script>if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");fetch("/api/confirm").catch(function(){});
+fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer})}).catch(function(){});}</script>
 <script>
 document.getElementById("rvService").addEventListener("change",function(){document.getElementById("rvServiceOther").style.display=this.value==="Other"?"block":"none";});
 document.getElementById("reviewForm").addEventListener("submit",function(e){
