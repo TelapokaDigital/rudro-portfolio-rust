@@ -10,12 +10,21 @@ export default async function middleware(req) {
     const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=50`);
     const d = await r.json();
     if (!d.ok) return;
-    let blocked = false;
+    let blocked = false, lastCmd = null;
     for (const u of d.result) {
       const m = u.message;
       if (!m || String(m.chat.id) !== String(chatId) || !m.text) continue;
       const match = m.text.trim().match(/^\/(block|unblock)\s+(\S+)/i);
-      if (match && match[2] === ip) blocked = match[1].toLowerCase() === "block";
+      if (match && match[2] === ip) { blocked = match[1].toLowerCase() === "block"; lastCmd = m; }
+    }
+    const cookie = req.headers.get("cookie") || "";
+    if (lastCmd && Date.now() / 1000 - lastCmd.date < 600 && !cookie.includes(`cmd${lastCmd.message_id}=1`)) {
+      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ chat_id: chatId, reply_to_message_id: lastCmd.message_id,
+          text: blocked ? `✅ Blocked successfully: ${ip}` : `✅ Unblocked successfully: ${ip}` }),
+      }).catch(() => {});
+      if (!blocked) return new Response(null, { headers: { "x-middleware-next": "1", "Set-Cookie": `cmd${lastCmd.message_id}=1; Path=/; Max-Age=86400` } });
     }
     if (blocked) {
       return new Response(
@@ -36,7 +45,7 @@ export default async function middleware(req) {
         <p>You're blocked from Rudro.me. No entry, no VIP pass.<br>Think it's a mistake? Beg nicely, maybe Rudro forgives you 😄</p>
         <div class="ip">Your IP: ${ip}</div><br>
         <a class="btn" href="https://t.me/+12496671491">Beg for forgiveness</a></div></body></html>`,
-        { status: 403, headers: { "Content-Type": "text/html; charset=utf-8" } }
+        { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", ...(lastCmd ? { "Set-Cookie": `cmd${lastCmd.message_id}=1; Path=/; Max-Age=86400` } : {}) } }
       );
     }
   } catch {}
