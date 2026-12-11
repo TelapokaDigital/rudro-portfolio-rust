@@ -1,6 +1,6 @@
 async function telegramUpdates(botToken) {
   try {
-    const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=30`);
+    const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=10`);
     const d = await r.json();
     return d.ok ? d.result : [];
   } catch {

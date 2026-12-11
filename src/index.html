@@ -64,7 +64,7 @@ h1 .accent .ch.scrambling{color:var(--gold)}
 .stat b{font-family:Fraunces,serif;font-size:clamp(1.7rem,5vw,2.6rem);color:var(--lime);display:block;line-height:1}
 .stat span{color:var(--mut);font-size:.88rem}
 @keyframes scroll{to{transform:translateX(-50%)}}
-section{padding:90px 0 10px}
+section{padding:72px 0 8px}
 .kicker{color:var(--lime);letter-spacing:.16em;text-transform:uppercase;font-size:.82rem;font-weight:700}
 h2{font-family:Fraunces,serif;font-size:clamp(2.1rem,7vw,3.6rem);line-height:1.05;margin:12px 0 16px}
 .lead{color:var(--mut);max-width:640px}
@@ -154,7 +154,11 @@ body.chat-open{overflow:hidden}
 .card .shot{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:16px;border:1px solid rgba(242,247,238,.12);background:rgba(242,247,238,.05)}
 .card .demo{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:var(--lime);color:#07110d;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;transition:transform .25s}
 .card .demo:hover{transform:translateY(-2px)}
-.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:28px}
+.reviews{overflow:hidden;margin-top:28px;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.review-track{display:flex;gap:16px;width:max-content;animation:reviewswap 26s ease-in-out infinite alternate}
+.review-track:hover{animation-play-state:paused}
+@keyframes reviewswap{from{transform:translateX(0)}to{transform:translateX(calc(-100% + 100vw - 48px))}}
+.review{min-width:min(320px,82vw)}
 .review{background:rgba(242,247,238,.05);border:1px solid rgba(242,247,238,.1);border-radius:20px;padding:22px}
 .review .stars{color:var(--gold);letter-spacing:3px;margin-bottom:12px}
 .review p{color:var(--ink);line-height:1.6;margin:0 0 16px}
@@ -163,6 +167,9 @@ body.chat-open{overflow:hidden}
 #reviewForm input,#reviewForm textarea,#reviewForm select{background:rgba(7,17,13,.6);border:1px solid rgba(242,247,238,.15);border-radius:14px;padding:13px 15px;color:var(--ink);font:inherit;outline:none;width:100%}
 #reviewForm button{background:var(--lime);color:#07110d;border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;font:inherit}
 #reviewMsg{color:var(--lime);margin:0;display:none}
+img{content-visibility:auto}
+.card,.svc,.review{will-change:transform}
+@media(prefers-reduced-motion:reduce){.review-track{animation:none}}
 </style>
 </head>
 <body>
@@ -261,9 +268,11 @@ body.chat-open{overflow:hidden}
 <section id="reviews">
 <p class="kicker reveal">Reviews</p>
 <h2 class="reveal">What people<br>say about me</h2>
-<div class="reviews" id="reviewList">
-<div class="review reveal"><div class="stars">★★★★★</div><p>Worked with Rudro or visited his projects? Your review could be the first one here.</p><b>Your name</b><small>Be the first reviewer</small></div>
-</div>
+<div class="reviews"><div class="review-track" id="reviewList">
+<div class="review"><div class="stars">★★★★★</div><p>Rudro built our platform design exactly how we imagined — clean, fast and beautiful on mobile.</p><b>Demo Review</b><small>Client · Web Platform</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>Very professional communication and quick delivery. The animations made our brand feel premium.</p><b>Demo Review</b><small>Client · Brand Identity</small></div>
+<div class="review"><div class="stars">★★★★★</div><p>He understands both design and development. Our shop identity and page came out perfect.</p><b>Demo Review</b><small>Client · E-commerce</small></div>
+</div></div>
 <form id="reviewForm">
 <h3 style="margin:0;font-family:Fraunces,serif;font-size:1.3rem">Leave a review ⭐</h3>
 <input id="rvName" placeholder="Your name" required maxlength="60">
@@ -343,12 +352,11 @@ var session=localStorage.getItem("lucySession")||("s"+Math.random().toString(36)
 localStorage.setItem("lucySession",session);
 var visitorName=localStorage.getItem("lucyName")||"",visitorEmail=localStorage.getItem("lucyEmail")||"",seenHuman={},humanMode=false;
 function showChat(){gate.style.display="none";msgs.style.display="flex";form.style.display="flex";}
-if(visitorName&&visitorEmail){showChat();if(!localStorage.getItem("lucyHistory"))add("Welcome back, "+visitorName+"! 👋 Kemon acho?","bot");}
+if(visitorName&&visitorEmail){showChat();add("Welcome back, "+visitorName+"! 👋 Kemon acho?","bot");}
 btn.addEventListener("click",function(){box.classList.toggle("open");document.body.classList.toggle("chat-open",box.classList.contains("open"));if(box.classList.contains("open"))(visitorName?input:document.getElementById("gateName")).focus();});
 document.getElementById("chatClose").addEventListener("click",function(){box.classList.remove("open");document.body.classList.remove("chat-open");box.style.bottom="";box.style.height="";});
 gate.addEventListener("submit",function(e){e.preventDefault();visitorName=document.getElementById("gateName").value.trim();visitorEmail=document.getElementById("gateEmail").value.trim();if(!visitorName||!visitorEmail)return;localStorage.setItem("lucyName",visitorName);localStorage.setItem("lucyEmail",visitorEmail);showChat();add("Hi "+visitorName+"! 👋 I'm Lucy, Rudro's assistant. Ki jante chao?","bot");input.focus();});
-function add(text,cls,skipSave){var d=document.createElement("div");d.className="msg "+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;if(!skipSave){try{var hist=JSON.parse(localStorage.getItem("lucyHistory")||"[]");hist.push({t:text,c:cls});localStorage.setItem("lucyHistory",JSON.stringify(hist.slice(-50)));}catch(e){}}return d;}
-(function(){try{JSON.parse(localStorage.getItem("lucyHistory")||"[]").forEach(function(m){add(m.t,m.c,true);});}catch(e){}})();
+function add(text,cls,skipSave){var d=document.createElement("div");d.className="msg "+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
 function addContactButtons(){var w=document.createElement("div");w.className="chat-actions";w.innerHTML='<a class="wa" href="https://wa.me/12497023741" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="tg" href="https://t.me/+12496671491" target="_blank" rel="noopener noreferrer">Telegram</a><a class="gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener noreferrer">GitHub</a><a class="em" href="mailto:mdratinn@gmail.com">Email</a>';msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight;}
 setInterval(function(){
  if(!box.classList.contains("open")||!visitorName)return;
@@ -356,7 +364,7 @@ setInterval(function(){
   (d.replies||[]).forEach(function(r){if(!seenHuman[r.id]){seenHuman[r.id]=1;add(r.text,"bot");}});
   if(d.humanMode&&!humanMode){humanMode=true;}
  }).catch(function(){});
-},2000);
+},1200);
 if(window.visualViewport){var fitChat=function(){if(!box.classList.contains("open"))return;var vv=window.visualViewport;var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);if(kb>80){box.style.bottom=(kb+8)+"px";box.style.height=(vv.height-16)+"px";}else{box.style.bottom="88px";box.style.height="";}msgs.scrollTop=msgs.scrollHeight;};window.visualViewport.addEventListener("resize",fitChat);window.visualViewport.addEventListener("scroll",fitChat);input.addEventListener("focus",function(){setTimeout(fitChat,80);setTimeout(fitChat,350);});input.addEventListener("blur",function(){setTimeout(fitChat,120);});}
 form.addEventListener("submit",function(e){
  e.preventDefault();
@@ -369,7 +377,7 @@ form.addEventListener("submit",function(e){
    if(d.humanMode){humanMode=true;if(typing)typing.remove();}
    else if(typing){typing.classList.remove("typing");typing.textContent=d.reply||"Sorry, try again 😅";msgs.scrollTop=msgs.scrollHeight;if(d.contact)addContactButtons();}
   })
-  .catch(function(){if(typing){typing.classList.remove("typing");typing.textContent="Network error 😅 Abar try koro?";});
+  .catch(function(){if(typing){typing.classList.remove("typing");typing.textContent="Network error 😅 Abar try koro?";}});
 });
 })();
 </script>
@@ -379,7 +387,7 @@ document.getElementById("reviewForm").addEventListener("submit",function(e){
  e.preventDefault();
  var btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Sending...";
  fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("rvName").value.trim(),role:document.getElementById("rvRole").value.trim(),rating:document.getElementById("rvRating").value,text:document.getElementById("rvText").value.trim()})})
- .then(function(){document.getElementById("reviewMsg").style.display="block";btn.textContent="Submitted ✓";e.target.reset();})
+ .then(function(){var card=document.createElement("div");card.className="review";var st="★★★★★".slice(0,Number(document.getElementById("rvRating").value));card.innerHTML='<div class="stars"></div><p></p><b></b><small></small>';card.querySelector(".stars").textContent=st;card.querySelector("p").textContent=document.getElementById("rvText").value.trim();card.querySelector("b").textContent=document.getElementById("rvName").value.trim();card.querySelector("small").textContent=document.getElementById("rvRole").value.trim()||"Visitor";document.getElementById("reviewList").prepend(card);document.getElementById("reviewMsg").style.display="block";btn.textContent="Submitted ✓";e.target.reset();})
  .catch(function(){btn.disabled=false;btn.textContent="Submit review";});
 });
 </script>
