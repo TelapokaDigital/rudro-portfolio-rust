@@ -1,6 +1,6 @@
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ ok: false });
-  const { name, role, rating, text } = req.body || {};
+  const { name, role, rating, text, service } = req.body || {};
   if (!name || !text || text.length > 1000) return res.status(400).json({ ok: false });
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -14,7 +14,7 @@ export default async function handler(req, res) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId,
-        text: `⭐ New review for Rudro.me\n👤 ${name}${role ? ` (${role})` : ""}\n${stars}\n\n"${text}"\n\n🌍 ${city ? city + ", " : ""}${country}\n🔌 IP: ${ip}\n\nReply /approve to publish it on the site`,
+        text: `⭐ New review for Rudro.me\n👤 ${name}${role ? ` (${role})` : ""}\n${stars} · ${service || "General"}\n\n"${text}"\n\n🌍 ${city ? city + ", " : ""}${country}\n🔌 IP: ${ip}\n\nReply /approve to publish it on the site`,
       }),
     }).catch(() => {});
   }
