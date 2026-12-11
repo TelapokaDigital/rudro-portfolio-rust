@@ -25,11 +25,11 @@ export default async function middleware(req) {
                 .card{position:relative;background:rgba(13,27,21,.72);border:1px solid rgba(200,241,105,.25);border-radius:28px;padding:40px 36px 36px;max-width:440px;width:100%;backdrop-filter:blur(14px);box-shadow:0 30px 70px rgba(0,0,0,.5);animation:rise .8s cubic-bezier(.16,1,.3,1) both}
         @keyframes rise{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
         .logo{font-family:Fraunces,serif;font-weight:900;font-size:1.5rem}.logo i{color:#c8f169}.logo b{color:#e8c476}
-        .icon{width:96px;height:96px;margin:22px auto 8px;border-radius:50%;background:linear-gradient(135deg,#c8f169,#e8c476);display:grid;place-items:center;box-shadow:0 18px 40px rgba(200,241,105,.28);animation:bounce 1.8s ease-in-out infinite}.icon svg{width:46px;height:46px}
+        .icon{width:96px;height:96px;margin:22px auto 8px;border-radius:50%;background:#c8f169;display:grid;place-items:center;box-shadow:0 18px 40px rgba(200,241,105,.28);animation:bounce 1.8s ease-in-out infinite}.icon svg{width:46px;height:46px}
         @keyframes bounce{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-22px) rotate(6deg)}}
         h1{font-family:Fraunces,serif;font-size:clamp(1.7rem,7vw,2.05rem);line-height:1.15;margin:6px 0 12px;overflow-wrap:break-word}h1 i{color:#c8f169}
         p{color:#9db8a4;line-height:1.65;margin:0 0 8px;overflow-wrap:break-word}.ip{display:inline-block;margin:14px 0 22px;padding:7px 14px;border:1px dashed rgba(232,196,118,.5);border-radius:999px;color:#e8c476;font-size:.9rem}
-        a.btn{display:block;background:linear-gradient(135deg,#c8f169,#e8c476);color:#07110d;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 14px 32px rgba(200,241,105,.25)}
+        a.btn{display:block;background:#c8f169;color:#07110d;font-weight:700;padding:14px 26px;border-radius:999px;text-decoration:none;box-shadow:0 14px 32px rgba(200,241,105,.25)}
         @media(prefers-reduced-motion:reduce){.icon,.card{animation:none}}</style></head>
         <body><div class="card"><div class="logo">Rudro<b>.</b><i>me</i></div>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="#07110d" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg></div><h1>Nice try, <i>champ</i> 😏</h1>
