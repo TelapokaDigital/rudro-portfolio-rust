@@ -26,7 +26,7 @@ export default async function middleware(req) {
       }).catch(() => {});
       if (!blocked) return new Response(null, { headers: { "x-middleware-next": "1", "Set-Cookie": `cmd${lastCmd.message_id}=1; Path=/; Max-Age=86400` } });
     }
-    if (blocked) {
+    if (blocked || new URL(req.url).searchParams.get("blocked") === "preview") {
       return new Response(
         `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocked 🌚 · Rudro.me</title>
         <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,900;1,9..144,900&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
