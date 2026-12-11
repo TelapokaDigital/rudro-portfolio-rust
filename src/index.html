@@ -167,7 +167,9 @@ body.chat-open{overflow:hidden}
 .review b{display:block}.review small{color:var(--muted)}
 #reviewForm{margin-top:26px;background:rgba(200,241,105,.06);border:1px solid rgba(200,241,105,.2);border-radius:20px;padding:24px;display:grid;gap:12px}
 #reviewForm input,#reviewForm textarea,#reviewForm select{background:rgba(7,17,13,.6);border:1px solid rgba(242,247,238,.15);border-radius:14px;padding:13px 15px;color:var(--ink);font:inherit;outline:none;width:100%}
-#reviewForm button{background:var(--lime);color:#07110d;border:0;border-radius:14px;padding:13px;font-weight:700;cursor:pointer;font:inherit}
+#reviewForm button{background:linear-gradient(135deg,var(--lime),var(--gold));color:#07110d;border:0;border-radius:999px;padding:15px;font-weight:800;cursor:pointer;font:inherit;font-size:1rem;box-shadow:0 12px 28px rgba(200,241,105,.25);transition:transform .25s,box-shadow .25s}
+#reviewForm button:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(200,241,105,.35)}
+#reviewForm button:disabled{opacity:.6;transform:none}
 #reviewMsg{color:var(--lime);margin:0;display:none}
 img{content-visibility:auto}
 .card,.svc,.review{will-change:transform}
@@ -284,7 +286,7 @@ img{content-visibility:auto}
 <div class="review"><div class="stars">★★★★★</div><p>He understands both design and development. Our shop identity and page came out perfect.</p><b>Mehedi Rahman</b><small>Client · E-commerce</small></div>
 </div></div>
 <p class="swipe-hint">← swipe to see more reviews →</p>
-<form id="reviewForm" class="reveal">
+<form id="reviewForm">
 <h3 style="margin:0;font-family:Fraunces,serif;font-size:1.3rem">Leave a review ⭐</h3>
 <input id="rvName" placeholder="Your name" required maxlength="60">
 <input id="rvRole" placeholder="Who are you? e.g. Client, Friend, Student (optional)" maxlength="80">
