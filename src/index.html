@@ -147,6 +147,13 @@ footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:28px
 .chat-actions .wa{background:#22c55e}.chat-actions .tg{background:#229ed9}.chat-actions .gh{background:#24292f;border:1px solid rgba(255,255,255,.2)}.chat-actions .em{background:#f59e0b;color:#07110d}
 body.chat-open{overflow:hidden}
 @media(max-width:640px){#chatBox{left:10px;right:10px;width:auto}}
+.msg.typing{display:flex;gap:5px;align-items:center;padding:14px 16px}
+.msg.typing i{width:7px;height:7px;border-radius:50%;background:var(--lime);animation:tdot 1.2s infinite}
+.msg.typing i:nth-child(2){animation-delay:.15s}.msg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tdot{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-5px);opacity:1}}
+.card .shot{width:100%;height:190px;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:16px;border:1px solid rgba(242,247,238,.12);background:rgba(242,247,238,.05)}
+.card .demo{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:var(--lime);color:#07110d;font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;transition:transform .25s}
+.card .demo:hover{transform:translateY(-2px)}
 </style>
 </head>
 <body>
@@ -182,10 +189,10 @@ body.chat-open{overflow:hidden}
 <p class="lead reveal">Real products with real purpose — help for people who need it, green living for homes, and this portfolio itself.</p>
 <div class="grid">
 <article class="card wide reveal">
-<span class="tag">Help platform</span>
+<img class="shot" loading="lazy" alt="Pashe Achi live site screenshot" src="https://image.thum.io/get/width/900/crop/600/https://pashe-achi-ten.vercel.app"><span class="tag">Help platform</span>
 <h3>Pashe Achi — পাশে আছি</h3>
 <p>A Bangla/English platform where people in need can ask for help with video and verified documents, and donors can support them directly. Admin, donor and recipient panels, guest donation, and a design-first mobile experience.</p>
-<a class="go" href="https://pashe-achi-ten.vercel.app" target="_blank" rel="noopener noreferrer">Visit live site →</a>
+<a class="demo" href="https://pashe-achi-ten.vercel.app" target="_blank" rel="noopener noreferrer">▶ Live demo</a>
 </article>
 <article class="card reveal">
 <span class="tag">Plant e-commerce</span>
@@ -193,9 +200,9 @@ body.chat-open{overflow:hidden}
 <p>A premium plant shop brand — deep green and gold identity, bringing nature closer to homes across Bangladesh.</p>
 </article>
 <article class="card reveal">
-<span class="tag">Portfolio</span>
+<img class="shot" loading="lazy" alt="This portfolio screenshot" src="https://image.thum.io/get/width/900/crop/600/https://rudro-portfolio-rust.vercel.app"><span class="tag">Portfolio</span>
 <h3>This website</h3>
-<p>A fast, animated, mobile-first portfolio with a geometric identity, smooth motion and secure-by-default engineering.</p>
+<p>A fast, animated, mobile-first portfolio with a geometric identity, smooth motion and secure-by-default engineering.</p><a class="demo" href="#top">▶ You are here</a>
 </article>
 </div>
 </section>
@@ -311,11 +318,12 @@ var session=localStorage.getItem("lucySession")||("s"+Math.random().toString(36)
 localStorage.setItem("lucySession",session);
 var visitorName=localStorage.getItem("lucyName")||"",visitorEmail=localStorage.getItem("lucyEmail")||"",seenHuman={},humanMode=false;
 function showChat(){gate.style.display="none";msgs.style.display="flex";form.style.display="flex";}
-if(visitorName&&visitorEmail){showChat();add("Welcome back, "+visitorName+"! 👋 Kemon acho?","bot");}
+if(visitorName&&visitorEmail){showChat();if(!localStorage.getItem("lucyHistory"))add("Welcome back, "+visitorName+"! 👋 Kemon acho?","bot");}
 btn.addEventListener("click",function(){box.classList.toggle("open");document.body.classList.toggle("chat-open",box.classList.contains("open"));if(box.classList.contains("open"))(visitorName?input:document.getElementById("gateName")).focus();});
 document.getElementById("chatClose").addEventListener("click",function(){box.classList.remove("open");document.body.classList.remove("chat-open");box.style.bottom="";box.style.height="";});
 gate.addEventListener("submit",function(e){e.preventDefault();visitorName=document.getElementById("gateName").value.trim();visitorEmail=document.getElementById("gateEmail").value.trim();if(!visitorName||!visitorEmail)return;localStorage.setItem("lucyName",visitorName);localStorage.setItem("lucyEmail",visitorEmail);showChat();add("Hi "+visitorName+"! 👋 I'm Lucy, Rudro's assistant. Ki jante chao?","bot");input.focus();});
-function add(text,cls){var d=document.createElement("div");d.className="msg "+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
+function add(text,cls,skipSave){var d=document.createElement("div");d.className="msg "+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;if(!skipSave){try{var hist=JSON.parse(localStorage.getItem("lucyHistory")||"[]");hist.push({t:text,c:cls});localStorage.setItem("lucyHistory",JSON.stringify(hist.slice(-50)));}catch(e){}}return d;}
+(function(){try{JSON.parse(localStorage.getItem("lucyHistory")||"[]").forEach(function(m){add(m.t,m.c,true);});}catch(e){}})();
 function addContactButtons(){var w=document.createElement("div");w.className="chat-actions";w.innerHTML='<a class="wa" href="https://wa.me/12497023741" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="tg" href="https://t.me/+12496671491" target="_blank" rel="noopener noreferrer">Telegram</a><a class="gh" href="https://github.com/TelapokaDigital" target="_blank" rel="noopener noreferrer">GitHub</a><a class="em" href="mailto:mdratinn@gmail.com">Email</a>';msgs.appendChild(w);msgs.scrollTop=msgs.scrollHeight;}
 setInterval(function(){
  if(!box.classList.contains("open")||!visitorName)return;
@@ -329,16 +337,17 @@ form.addEventListener("submit",function(e){
  e.preventDefault();
  var text=input.value.trim();if(!text)return;
  add(text,"me");input.value="";
- var typing=humanMode?null:add("Typing...","bot");
+ var typing=humanMode?null:(function(){var d=document.createElement("div");d.className="msg bot typing";d.innerHTML="<i></i><i></i><i></i>";msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;})();
  fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text,name:visitorName,email:visitorEmail,session:session})})
   .then(function(r){return r.json();})
   .then(function(d){
    if(d.humanMode){humanMode=true;if(typing)typing.remove();}
-   else if(typing){typing.textContent=d.reply||"Sorry, try again 😅";msgs.scrollTop=msgs.scrollHeight;if(d.contact)addContactButtons();}
+   else if(typing){typing.classList.remove("typing");typing.textContent=d.reply||"Sorry, try again 😅";msgs.scrollTop=msgs.scrollHeight;if(d.contact)addContactButtons();}
   })
-  .catch(function(){if(typing)typing.textContent="Network error 😅 Abar try koro?";});
+  .catch(function(){if(typing){typing.classList.remove("typing");typing.textContent="Network error 😅 Abar try koro?";});
 });
 })();
 </script>
+<script>if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer})}).catch(function(){});}</script>
 </body>
 </html>
