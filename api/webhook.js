@@ -58,6 +58,7 @@ export default async function handler(req, res) {
       changed = true;
     }
   }
+  if (!reply && /^\//.test(t)) reply = "⚠️ Command bujhlam na. /approve /delete review message e reply diye, /block IP, /unblock IP";
   if (changed) await saveState(botToken, chatId, state);
   if (reply) await tgSend(botToken, chatId, reply, m.message_id);
   return res.status(200).json({ ok: true });
