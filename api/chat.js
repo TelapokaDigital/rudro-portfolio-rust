@@ -1,3 +1,4 @@
+import { loadState } from "./state.js";
 async function telegramUpdates(botToken) {
   try {
     const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=10`);
@@ -38,8 +39,9 @@ export default async function handler(req, res) {
   if (req.method === "GET") {
     const session = String(req.query.session || "").replace(/[^a-zA-Z0-9]/g, "");
     if (!session || !botToken) return res.status(200).json({ replies: [], humanMode: false });
-    const state = humanState(await telegramUpdates(botToken), session, chatId);
-    return res.status(200).json(state);
+    const st = await loadState(botToken, chatId);
+    const chat = st.chats[session] || { replies: [] };
+    return res.status(200).json({ replies: chat.replies || [], humanMode: (chat.humanUntil || 0) > Date.now() / 1000 });
   }
 
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
@@ -49,7 +51,7 @@ export default async function handler(req, res) {
   const sid = String(session || "visitor").replace(/[^a-zA-Z0-9]/g, "").slice(0, 24);
 
   // If Rudro already replied from Telegram, AI stops for this chat
-  const updatesPromise = botToken && chatId ? telegramUpdates(botToken) : Promise.resolve([]);
+  const updatesPromise = botToken && chatId ? loadState(botToken, chatId) : Promise.resolve({ chats: {} });
   const visitorSend = botToken && chatId ? fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -99,8 +101,8 @@ RULES:
         }),
       }
     );
-    const [data, updates] = await Promise.all([r.json(), updatesPromise]);
-    if (humanState(updates, sid, chatId).humanMode)
+    const [data, st] = await Promise.all([r.json(), updatesPromise]);
+    if ((st.chats[sid]?.humanUntil || 0) > Date.now() / 1000)
       return res.status(200).json({ reply: null, humanMode: true });
     let reply =
       data?.candidates?.[0]?.content?.parts?.map((p) => p.text).join("") ||

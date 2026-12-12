@@ -7,25 +7,12 @@ export default async function middleware(req) {
   const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
   if (!ip) return;
   try {
-    const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=50`);
+    const r = await fetch(`https://api.telegram.org/bot${botToken}/getChat?chat_id=${chatId}`);
     const d = await r.json();
-    if (!d.ok) return;
+    const pin = d.result?.pinned_message?.text || "";
+    const sm = pin.match(/STATE_JSON:(\{.*\})/s);
     let blocked = false, lastCmd = null;
-    for (const u of d.result) {
-      const m = u.message;
-      if (!m || String(m.chat.id) !== String(chatId) || !m.text) continue;
-      const match = m.text.trim().match(/^\/(block|unblock)\s+(\S+)/i);
-      if (match && match[2] === ip) { blocked = match[1].toLowerCase() === "block"; lastCmd = m; }
-    }
-    const cookie = req.headers.get("cookie") || "";
-    if (lastCmd && Date.now() / 1000 - lastCmd.date < 600 && !cookie.includes(`cmd${lastCmd.message_id}=1`)) {
-      fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ chat_id: chatId, reply_to_message_id: lastCmd.message_id,
-          text: blocked ? `✅ Blocked successfully: ${ip}` : `✅ Unblocked successfully: ${ip}` }),
-      }).catch(() => {});
-      if (!blocked) return new Response(null, { headers: { "x-middleware-next": "1", "Set-Cookie": `cmd${lastCmd.message_id}=1; Path=/; Max-Age=86400` } });
-    }
+    if (sm) { try { blocked = !!JSON.parse(sm[1]).blocks?.[ip]; } catch {} }
     if (blocked || new URL(req.url).searchParams.get("blocked") === "preview") {
       return new Response(
         `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocked 🌚 · Rudro.me</title>
