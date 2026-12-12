@@ -12,6 +12,10 @@ export default async function handler(req, res) {
       }).then(x => x.json()).catch(() => ({}));
       return res.status(200).json(r);
     }
+    if (req.query.info && botToken) {
+      const r = await fetch(`https://api.telegram.org/bot${botToken}/getWebhookInfo`).then(x => x.json()).catch(() => ({}));
+      return res.status(200).json(r);
+    }
     return res.status(200).json({ ok: true });
   }
   const m = req.body?.message;
