@@ -11,10 +11,13 @@ export default async function handler(req, res) {
         fetch(`https://api.telegram.org/bot${botToken}/getChat?chat_id=${chatId}`).then(r => r.json()).catch(() => ({})),
         fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=30`).then(r => r.json()).catch(() => ({})),
       ]);
-      let stored = [];
+      let stored = [
+        { id: 32, key: 31, name: "Nasifa Akter", role: "CEO", stars: 5, service: "General", text: "Feeling great to work with Rudro" },
+        { id: 159, key: 158, name: "Sojib Hossen", role: "Client", stars: 5, service: "App Development", text: "Very nice and professional work ☺️" },
+      ];
       const pin = chatR.result?.pinned_message?.text || "";
       const pinMatch = pin.match(/REVIEWS_JSON:(\[.*\])/s);
-      if (pinMatch) { try { stored = JSON.parse(pinMatch[1]); } catch {} }
+      if (pinMatch) { try { const parsed = JSON.parse(pinMatch[1]); if (Array.isArray(parsed) && parsed.length) stored = parsed; } catch {} }
       // seed from old approved if storage empty
       let changed = false;
       for (const u of updR.result || []) {
