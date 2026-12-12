@@ -397,7 +397,8 @@ form.addEventListener("submit",function(e){
 })();
 </script>
 <script>if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");fetch("/api/confirm").catch(function(){});
-fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer})}).catch(function(){});}</script>
+function sendVisit(lat,lon){fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer,lat:lat,lon:lon,ua:navigator.userAgent,platform:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"",model:(navigator.userAgentData&&navigator.userAgentData.model)||""})}).catch(function(){});}
+if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){sendVisit(p.coords.latitude,p.coords.longitude);},function(){sendVisit();},{timeout:4000});}else sendVisit();}</script>
 <script>
 document.getElementById("rvRole").addEventListener("change",function(){document.getElementById("rvRoleOther").style.display=this.value==="Other"?"block":"none";});
 document.getElementById("rvService").addEventListener("change",function(){document.getElementById("rvServiceOther").style.display=this.value==="Other"?"block":"none";});
