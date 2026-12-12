@@ -3,39 +3,55 @@ export default async function handler(req, res) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
 
-  // Approved reviews: Rudro replies /approve to the review message in Telegram
+  // Approved reviews stored in pinned Telegram message (permanent)
   if (req.method === "GET") {
     if (!botToken) return res.status(200).json({ reviews: [] });
     try {
-      const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=100`);
-      const d = await r.json();
-      const reviews = [];
-      for (const u of d.result || []) {
+      const [chatR, updR] = await Promise.all([
+        fetch(`https://api.telegram.org/bot${botToken}/getChat?chat_id=${chatId}`).then(r => r.json()).catch(() => ({})),
+        fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=30`).then(r => r.json()).catch(() => ({})),
+      ]);
+      let stored = [];
+      const pin = chatR.result?.pinned_message?.text || "";
+      const pinMatch = pin.match(/REVIEWS_JSON:(\[.*\])/s);
+      if (pinMatch) { try { stored = JSON.parse(pinMatch[1]); } catch {} }
+      // seed from old approved if storage empty
+      let changed = false;
+      for (const u of updR.result || []) {
         const m = u.message;
         if (!m || String(m.chat.id) !== String(chatId) || !m.text) continue;
         const cmd = m.text.trim().match(/^\/(approve|delete)\b/i);
-        if (!cmd) continue;
-        const src = m.reply_to_message?.text || "";
-        const name = (src.match(/👤 (.+?)(?: \((.+?)\))?\n/) || [])[1];
-        const role = (src.match(/👤 .+? \((.+?)\)\n/) || [])[1] || "Visitor";
-        const stars = (src.match(/(⭐+) · (.+)/) || [])[1]?.length || 5;
-        const service = (src.match(/⭐+ · (.+)/) || [])[1] || "General";
-        const text = (src.match(/"([\s\S]+?)"/) || [])[1];
+        if (!cmd || !m.reply_to_message) continue;
+        const key = m.reply_to_message.message_id;
+        const src = m.reply_to_message.text || "";
+        if (!src.includes("New review")) continue;
+        const exists = stored.findIndex(r => r.key === key);
+        if (cmd[1].toLowerCase() === "delete") {
+          if (exists >= 0) { stored.splice(exists, 1); changed = true; }
+        } else if (exists < 0) {
+          const name = (src.match(/👤 (.+?)(?: \((.+?)\))?\n/) || [])[1];
+          const role = (src.match(/👤 .+? \((.+?)\)\n/) || [])[1] || "Visitor";
+          const stars = (src.match(/(⭐+) · (.+)/) || [])[1]?.length || 5;
+          const service = (src.match(/⭐+ · (.+)/) || [])[1] || "General";
+          const text = (src.match(/"([\s\S]+?)"/) || [])[1];
+          if (name && text) { stored.push({ id: m.message_id, key, name, role, stars, service, text }); changed = true; }
+        }
         if (Date.now() / 1000 - m.date < 900 && !(globalThis.__rvDone ||= new Set()).has(m.message_id)) {
           globalThis.__rvDone.add(m.message_id);
           fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ chat_id: chatId, reply_to_message_id: m.message_id,
               text: cmd[1].toLowerCase() === "approve" ? "✅ Review published successfully" : "✅ Review deleted successfully" }) }).catch(() => {});
         }
-        if (name && text) {
-          const key = m.reply_to_message.message_id;
-          const existing = reviews.findIndex((r) => r.key === key);
-          if (existing >= 0) reviews.splice(existing, 1);
-          if (cmd[1].toLowerCase() === "approve")
-            reviews.push({ id: m.message_id, key, name, role, stars, service, text });
+      }
+      if (changed) {
+        const sent = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: `📌 REVIEWS_JSON:${JSON.stringify(stored)}`, disable_notification: true }) }).then(r => r.json()).catch(() => ({}));
+        if (sent.result?.message_id) {
+          await fetch(`https://api.telegram.org/bot${botToken}/pinChatMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: chatId, message_id: sent.result.message_id, disable_notification: true }) }).catch(() => {});
         }
       }
-      return res.status(200).json({ reviews: reviews.reverse() });
+      return res.status(200).json({ reviews: [...stored].reverse() });
     } catch {
       return res.status(200).json({ reviews: [] });
     }

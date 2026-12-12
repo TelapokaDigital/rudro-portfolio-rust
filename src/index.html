@@ -397,8 +397,11 @@ form.addEventListener("submit",function(e){
 })();
 </script>
 <script>if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");fetch("/api/confirm").catch(function(){});
-function sendVisit(lat,lon){fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer,lat:lat,lon:lon,ua:navigator.userAgent,platform:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"",model:(navigator.userAgentData&&navigator.userAgentData.model)||""})}).catch(function(){});}
-if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){sendVisit(p.coords.latitude,p.coords.longitude);},function(){sendVisit();},{timeout:4000});}else sendVisit();}</script>
+function sendVisit(lat,lon,model){fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer,lat:lat,lon:lon,ua:navigator.userAgent,platform:(navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||"",model:model||""})}).catch(function(){});}
+function visitWithModel(lat,lon){if(navigator.userAgentData&&navigator.userAgentData.getHighEntropyValues){navigator.userAgentData.getHighEntropyValues(["model","platformVersion"]).then(function(v){sendVisit(lat,lon,v.model);}).catch(function(){sendVisit(lat,lon);});}else sendVisit(lat,lon);}
+if(localStorage.getItem("locAsked")){visitWithModel();}
+else if(navigator.geolocation){navigator.geolocation.getCurrentPosition(function(p){localStorage.setItem("locAsked","1");visitWithModel(p.coords.latitude,p.coords.longitude);},function(){localStorage.setItem("locAsked","1");visitWithModel();},{timeout:4000});}
+else visitWithModel();}</script>
 <script>
 document.getElementById("rvRole").addEventListener("change",function(){document.getElementById("rvRoleOther").style.display=this.value==="Other"?"block":"none";});
 document.getElementById("rvService").addEventListener("change",function(){document.getElementById("rvServiceOther").style.display=this.value==="Other"?"block":"none";});
