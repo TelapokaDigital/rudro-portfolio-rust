@@ -17,7 +17,7 @@ export default async function handler(req, res) {
       ];
       const pin = chatR.result?.pinned_message?.text || "";
       const pinMatch = pin.match(/REVIEWS_JSON:(\[.*\])/s);
-      if (pinMatch) { try { const parsed = JSON.parse(pinMatch[1]); if (Array.isArray(parsed) && parsed.length) stored = parsed; } catch {} }
+      if (pinMatch) { try { const parsed = JSON.parse(pinMatch[1]); if (Array.isArray(parsed)) for (const r of parsed) if (!stored.find(s => s.key === r.key)) stored.push(r); } catch {} }
       // seed from old approved if storage empty
       let changed = false;
       for (const u of updR.result || []) {
