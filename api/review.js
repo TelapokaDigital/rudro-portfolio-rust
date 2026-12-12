@@ -21,6 +21,12 @@ export default async function handler(req, res) {
         const stars = (src.match(/(⭐+) · (.+)/) || [])[1]?.length || 5;
         const service = (src.match(/⭐+ · (.+)/) || [])[1] || "General";
         const text = (src.match(/"([\s\S]+?)"/) || [])[1];
+        if (Date.now() / 1000 - m.date < 900 && !(globalThis.__rvDone ||= new Set()).has(m.message_id)) {
+          globalThis.__rvDone.add(m.message_id);
+          fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: chatId, reply_to_message_id: m.message_id,
+              text: cmd[1].toLowerCase() === "approve" ? "✅ Review published successfully" : "✅ Review deleted successfully" }) }).catch(() => {});
+        }
         if (name && text) {
           const key = m.reply_to_message.message_id;
           const existing = reviews.findIndex((r) => r.key === key);
