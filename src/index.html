@@ -289,7 +289,8 @@ img{content-visibility:auto}
 <form id="reviewForm">
 <h3 style="margin:0;font-family:Fraunces,serif;font-size:1.3rem">Leave a review ⭐</h3>
 <input id="rvName" placeholder="Your name" required maxlength="60">
-<input id="rvRole" placeholder="Who are you? e.g. Client, Friend, Student (optional)" maxlength="80">
+<select id="rvRole"><option value="">Who are you? (optional)</option><option>Client</option><option>Friend</option><option>Student</option><option>CEO</option><option>Developer</option><option>Visitor</option><option>Other</option></select>
+<input id="rvRoleOther" placeholder="Who are you?" maxlength="60" style="display:none">
 <select id="rvService"><option>Web Platform</option><option>UI & Animation</option><option>Brand Identity</option><option>E-commerce</option><option>App Development</option><option>Other</option></select>
 <input id="rvServiceOther" placeholder="Which service?" maxlength="60" style="display:none">
 <select id="rvRating"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Great</option><option value="3">★★★ Good</option><option value="2">★★ Okay</option><option value="1">★ Poor</option></select>
@@ -398,12 +399,13 @@ form.addEventListener("submit",function(e){
 <script>if(!sessionStorage.getItem("visited")){sessionStorage.setItem("visited","1");fetch("/api/confirm").catch(function(){});
 fetch("/api/visit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({page:location.pathname+location.hash,ref:document.referrer})}).catch(function(){});}</script>
 <script>
+document.getElementById("rvRole").addEventListener("change",function(){document.getElementById("rvRoleOther").style.display=this.value==="Other"?"block":"none";});
 document.getElementById("rvService").addEventListener("change",function(){document.getElementById("rvServiceOther").style.display=this.value==="Other"?"block":"none";});
 document.getElementById("reviewForm").addEventListener("submit",function(e){
  e.preventDefault();
  var btn=e.target.querySelector("button");btn.disabled=true;btn.textContent="Sending...";
- fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("rvName").value.trim(),role:document.getElementById("rvRole").value.trim(),rating:document.getElementById("rvRating").value,service:(document.getElementById("rvService").value==="Other"?document.getElementById("rvServiceOther").value.trim()||"Other":document.getElementById("rvService").value),text:document.getElementById("rvText").value.trim()})})
- .then(function(){var card=document.createElement("div");card.className="review";var st="★★★★★".slice(0,Number(document.getElementById("rvRating").value));card.innerHTML='<div class="stars"></div><p></p><b></b><small></small>';card.querySelector(".stars").textContent=st;card.querySelector("p").textContent=document.getElementById("rvText").value.trim();card.querySelector("b").textContent=document.getElementById("rvName").value.trim();card.querySelector("small").textContent=document.getElementById("rvRole").value.trim()||"Visitor";document.getElementById("reviewList").prepend(card);document.getElementById("reviewMsg").style.display="block";btn.textContent="Submitted ✓";e.target.reset();})
+ fetch("/api/review",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:document.getElementById("rvName").value.trim(),role:(document.getElementById("rvRole").value==="Other"?document.getElementById("rvRoleOther").value.trim()||"Other":document.getElementById("rvRole").value),rating:document.getElementById("rvRating").value,service:(document.getElementById("rvService").value==="Other"?document.getElementById("rvServiceOther").value.trim()||"Other":document.getElementById("rvService").value),text:document.getElementById("rvText").value.trim()})})
+ .then(function(){document.getElementById("reviewMsg").style.display="block";btn.textContent="Submitted ✓";e.target.reset();document.getElementById("rvServiceOther").style.display="none";document.getElementById("rvRoleOther").style.display="none";})
  .catch(function(){btn.disabled=false;btn.textContent="Submit review";});
 });
 </script>
