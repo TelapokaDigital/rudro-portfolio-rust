@@ -16,7 +16,7 @@ export async function loadState(botToken, chatId) {
 export async function saveState(botToken, chatId, state) {
   const sent = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: chatId, text: `📌 STATE_JSON:${JSON.stringify(state)}`, disable_notification: true }),
+    body: JSON.stringify({ chat_id: chatId, text: `📌 <tg-spoiler>STATE_JSON:${JSON.stringify(state)}</tg-spoiler>`, parse_mode: "HTML", disable_notification: true }),
   }).then(r => r.json()).catch(() => ({}));
   if (sent.result?.message_id) {
     await fetch(`https://api.telegram.org/bot${botToken}/pinChatMessage`, {

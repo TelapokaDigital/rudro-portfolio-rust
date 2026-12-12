@@ -20,9 +20,14 @@ export default async function handler(req, res) {
   }
   const m = req.body?.message;
   if (!m || String(m.chat.id) !== String(chatId) || !m.text) return res.status(200).json({ ok: true });
-  const t = m.text.trim();
+  const t = m.text.trim().replace(/^\/(\w+)@\S+/,"/$1");
   const state = await loadState(botToken, chatId);
   let reply = null, changed = false;
+  if (/^\/(help|commands|start)\b/i.test(t)) {
+    reply = "🤖 <b>Rudro.me Bot Commands</b>\n\n⭐ <b>Review:</b> review message e Reply → <code>/approve</code> ba <code>/delete</code>\n🚫 <b>Block:</b> <code>/block IP</code>\n✅ <b>Unblock:</b> <code>/unblock IP</code>\n💬 <b>Chat takeover:</b> visitor message e Reply\n🤖 <b>Lucy back:</b> Reply → <code>/ai</code>";
+  } else if (/^\/reviews\b/i.test(t)) {
+    reply = "⭐ <b>Published reviews</b>\n" + (state.reviews.map((r,i)=>`${i+1}. ${r.name} — ${r.service}`).join("\n") || "None");
+  }
   const block = t.match(/^\/(block|unblock)\s+(\S+)/i);
   if (block) {
     if (block[1].toLowerCase() === "block") state.blocks[block[2]] = true;
@@ -58,7 +63,7 @@ export default async function handler(req, res) {
       changed = true;
     }
   }
-  if (!reply && /^\//.test(t)) reply = "⚠️ Command bujhlam na. /approve /delete review message e reply diye, /block IP, /unblock IP";
+  if (!reply && /^\//.test(t)) reply = "⚠️ <b>Command bujhlam na</b>\n\n⭐ Review: message e Reply → <code>/approve</code> / <code>/delete</code>\n🚫 <code>/block IP</code> · ✅ <code>/unblock IP</code>\n📋 Shob command: <code>/help</code>";
   if (changed) await saveState(botToken, chatId, state);
   if (reply) await tgSend(botToken, chatId, reply, m.message_id);
   return res.status(200).json({ ok: true });
