@@ -56,8 +56,8 @@ export default async function handler(req, res) {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        chat_id: chatId,
-        text: `💬 Portfolio chat #${sid}\n👤 ${name || "Visitor"}${email ? `\n📧 ${email}` : ""}\n\n${message}\n\n↩️ Reply to take over · reply /ai to give chat back to Lucy`,
+        chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true,
+        text: `💬 <b>Portfolio chat</b> #${sid}\n👤 ${name || "Visitor"}${email ? `\n📧 ${email}` : ""}\n\n${message}\n\n↩️ Reply = takeover · Reply <code>/ai</code> = Lucy back`,
       }),
     }).catch(() => {}) : Promise.resolve();
 

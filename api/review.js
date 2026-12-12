@@ -23,7 +23,7 @@ export default async function handler(req, res) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true,
-        text: `⭐ New review for Rudro.me\n👤 ${name}${role ? ` (${role})` : ""}\n${stars} · ${service || "General"}\n\n"${text}"\n\n🌍 ${city ? city + ", " : ""}${country}\n🔌 IP: ${ip}${await geo(ip)}\n\n↩️ Reply /approve to publish · /delete to remove · ignore to reject`,
+        text: `⭐ <b>New review — Rudro.me</b>\n👤 ${name}${role ? ` (${role})` : ""}\n${stars} · ${service || "General"}\n\n"${text}"\n\n🌍 ${city ? city + ", " : ""}${country}\n🔌 IP: ${ip}${await geo(ip)}\n\n↩️ Reply <code>/approve</code> publish · <code>/delete</code> remove`,
       }),
     }).catch(() => {});
   }

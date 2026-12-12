@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true,
-      text: `👀 New visitor on Rudro.me\n🌍 ${city ? city + ", " : ""}${country}\n${device}\n🔌 IP: ${ip}${await geo(ip)}\n📄 Page: ${page || "/"}${ref ? `\n🔗 From: ${ref}` : ""}\n\n🚫 Block: /block ${ip} · Unblock: /unblock ${ip}`,
+      text: `👀 <b>New visitor — Rudro.me</b>\n🌍 ${city ? city + ", " : ""}${country}\n${device}\n🔌 IP: ${ip}${await geo(ip)}\n📄 Page: ${page || "/"}${ref ? `\n🔗 From: ${ref}` : ""}\n\n🚫 <code>/block ${ip}</code>\n✅ <code>/unblock ${ip}</code>`,
     }),
   }).catch(() => {});
   return res.status(200).json({ ok: true });
