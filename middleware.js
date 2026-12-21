@@ -1,18 +1,27 @@
-export const config = { matcher: ["/"] };
+export const config = { matcher: ["/", "/api/chat", "/api/review", "/api/visit"] };
 
 export default async function middleware(req) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return;
-  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim();
+  const ip = (req.headers.get("x-real-ip") || req.headers.get("x-forwarded-for") || "").split(",")[0].trim().replace(/[^0-9a-fA-F:.]/g,"");
   if (!ip) return;
   try {
-    const r = await fetch(`https://api.telegram.org/bot${botToken}/getChat?chat_id=${chatId}`);
-    const d = await r.json();
-    const pin = d.result?.pinned_message?.text || "";
-    const sm = pin.match(/STATE_JSON:(\{.*\})/s);
-    let blocked = false, lastCmd = null;
-    if (sm) { try { blocked = !!JSON.parse(sm[1]).blocks?.[ip]; } catch {} }
+    let blocks = globalThis.__blocksCache;
+    if (!blocks || Date.now() - blocks.at > 10000) {
+      const r = await fetch(`https://api.telegram.org/bot${botToken}/getChat?chat_id=${chatId}`, { signal: AbortSignal.timeout(5000) });
+      const d = await r.json();
+      const pin = d.result?.pinned_message?.text || "";
+      let parsed = {};
+      const b = pin.match(/STATE_B64:([A-Za-z0-9+/=]+)/);
+      const sm = pin.match(/STATE_JSON:(\{.*\})/s);
+      try { if (b) parsed = JSON.parse(atob(b[1])); else if (sm) parsed = JSON.parse(sm[1]); } catch {}
+      blocks = { at: Date.now(), map: parsed.blocks || {} };
+      globalThis.__blocksCache = blocks;
+    }
+    let blocked = !!blocks.map[ip], lastCmd = null;
+    const path = new URL(req.url).pathname;
+    if (blocked && path.startsWith("/api/")) return new Response(JSON.stringify({error:"Blocked"}), {status:403, headers:{"Content-Type":"application/json","X-Content-Type-Options":"nosniff"}});
     if (blocked || new URL(req.url).searchParams.get("blocked") === "preview") {
       return new Response(
         `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blocked 🌚 · Rudro.me</title>
@@ -32,7 +41,7 @@ export default async function middleware(req) {
         <p>You're blocked from Rudro.me. No entry, no VIP pass.<br>Think it's a mistake? Beg nicely, maybe Rudro forgives you 😄</p>
         <div class="ip">Your IP: ${ip}</div><br>
         <a class="btn" href="https://t.me/+12496671491">Beg for forgiveness</a></div></body></html>`,
-        { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", ...(lastCmd ? { "Set-Cookie": `cmd${lastCmd.message_id}=1; Path=/; Max-Age=86400` } : {}) } }
+        { status: 403, headers: { "Content-Type": "text/html; charset=utf-8", "X-Content-Type-Options":"nosniff", "X-Frame-Options":"DENY", "Referrer-Policy":"strict-origin-when-cross-origin", "Content-Security-Policy":"default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; frame-ancestors 'none'", ...(lastCmd ? { "Set-Cookie": `cmd${lastCmd.message_id}=1; Path=/; Max-Age=86400` } : {}) } }
       );
     }
   } catch {}

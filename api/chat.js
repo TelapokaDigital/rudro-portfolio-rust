@@ -1,35 +1,4 @@
-import { loadState } from "./state.js";
-async function telegramUpdates(botToken) {
-  try {
-    const r = await fetch(`https://api.telegram.org/bot${botToken}/getUpdates?limit=10`);
-    const d = await r.json();
-    return d.ok ? d.result : [];
-  } catch {
-    return [];
-  }
-}
-
-function humanReplies(updates, session, chatId) {
-  const replies = [];
-  for (const u of updates) {
-    const m = u.message;
-    if (!m || String(m.chat.id) !== String(chatId) || !m.text) continue;
-    const replied = m.reply_to_message?.text || "";
-    if (replied.includes(`#${session}`)) replies.push({ id: m.message_id, text: m.text, date: m.date });
-  }
-  return replies;
-}
-
-function humanState(updates, session, chatId) {
-  const all = humanReplies(updates, session, chatId);
-  const last = all[all.length - 1];
-  const aiBackOn = last && /^\/(ai|lucy)\b/i.test(last.text.trim());
-  return {
-    humanMode: all.length > 0 && !aiBackOn && Date.now() / 1000 - (last?.date || 0) < 300,
-    replies: all.filter((r) => !/^\/(ai|lucy)\b/i.test(r.text.trim())),
-  };
-}
-
+import { loadState, esc, clean, clientIp, rateLimit } from "./_state.js";
 export default async function handler(req, res) {
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
@@ -37,7 +6,7 @@ export default async function handler(req, res) {
 
   // Visitor polls for Rudro's Telegram replies
   if (req.method === "GET") {
-    const session = String(req.query.session || "").replace(/[^a-zA-Z0-9]/g, "");
+    const session = String(req.query.session || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0,40); if(!rateLimit("poll:"+clientIp(req),180,60000)) return res.status(429).json({replies:[],humanMode:false});
     if (!session || !botToken) return res.status(200).json({ replies: [], humanMode: false });
     const st = await loadState(botToken, chatId);
     const chat = st.chats[session] || { replies: [] };
@@ -45,10 +14,14 @@ export default async function handler(req, res) {
   }
 
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
-  const { message, name, email, session } = req.body || {};
+  const { message, session } = req.body || {};
+  const name = clean(req.body?.name, 60), email = clean(req.body?.email, 120);
   if (!message || typeof message !== "string" || message.length > 2000)
     return res.status(400).json({ error: "Invalid message" });
-  const sid = String(session || "visitor").replace(/[^a-zA-Z0-9]/g, "").slice(0, 24);
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: "Invalid email" });
+  if (!rateLimit("chat:"+clientIp(req), 12, 60000)) return res.status(429).json({ reply: "Ektu slow koro 😅 Ek minute por abar try koro." });
+  const sid = String(session || "").replace(/[^a-zA-Z0-9-]/g, "").slice(0, 40);
+  if (sid.length < 8) return res.status(400).json({ error: "Invalid session" });
 
   // If Rudro already replied from Telegram, AI stops for this chat
   const updatesPromise = botToken && chatId ? loadState(botToken, chatId) : Promise.resolve({ chats: {} });
@@ -57,7 +30,7 @@ export default async function handler(req, res) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         chat_id: chatId, parse_mode: "HTML", disable_web_page_preview: true,
-        text: `💬 <b>Portfolio chat</b> #${sid}\n👤 ${name || "Visitor"}${email ? `\n📧 ${email}` : ""}\n\n${message}\n\n↩️ Reply = takeover · Reply <code>/ai</code> = Lucy back`,
+        text: `💬 <b>Portfolio chat</b> #${sid}\n👤 ${esc(name || "Visitor")}${email ? `\n📧 ${esc(email)}` : ""}\n\n${esc(message)}\n\n↩️ Reply = takeover · Reply <code>/ai</code> = Lucy back`,
       }),
     }).catch(() => {}) : Promise.resolve();
 
@@ -66,10 +39,10 @@ export default async function handler(req, res) {
 
   try {
     const r = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`,
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey }, signal: AbortSignal.timeout(20000),
         body: JSON.stringify({
           systemInstruction: {
             parts: [{
@@ -111,10 +84,10 @@ RULES:
     // Banglish guard: visitor wrote no Bangla script, reply must not either
     if (!/[\u0980-\u09FF]/.test(message) && /[\u0980-\u09FF]/.test(reply)) {
       const r2 = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${geminiKey}`,
+        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent`,
         {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", "x-goog-api-key": geminiKey }, signal: AbortSignal.timeout(20000),
           body: JSON.stringify({
             contents: [{ role: "user", parts: [{ text: `Rewrite this in Banglish (Bangla words using only English letters, no Bangla script), short and friendly with 1 emoji: ${reply}` }] }],
             generationConfig: { maxOutputTokens: 120, temperature: 0.5 },

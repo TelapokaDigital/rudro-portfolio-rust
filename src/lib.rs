@@ -43,6 +43,16 @@ async fn projects() -> Json<Vec<Project>> {
             url: None,
         },
         Project {
+            name: "TwoUnknowns",
+            kind: "Anonymous chat",
+            url: Some("https://twounknown.twounknown.workers.dev"),
+        },
+        Project {
+            name: "BTEB Result Alert",
+            kind: "Result alerts",
+            url: Some("https://bteb-result-alert.twounknown.workers.dev"),
+        },
+        Project {
             name: "Portfolio Website",
             kind: "Portfolio",
             url: None,
@@ -59,9 +69,12 @@ async fn security_headers(req: Request, next: Next) -> Response {
     h.insert(
         header::CONTENT_SECURITY_POLICY,
         HeaderValue::from_static(
-            "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'self'; frame-ancestors 'none'",
+            "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; form-action 'self'; base-uri 'self'; frame-ancestors 'none'",
         ),
     );
+    h.insert("permissions-policy", HeaderValue::from_static("camera=(), microphone=(), geolocation=(), payment=(), usb=()"));
+    h.insert("cross-origin-opener-policy", HeaderValue::from_static("same-origin"));
+    h.insert("cross-origin-resource-policy", HeaderValue::from_static("same-origin"));
     h.insert(
         header::STRICT_TRANSPORT_SECURITY,
         HeaderValue::from_static("max-age=31536000; includeSubDomains"),
