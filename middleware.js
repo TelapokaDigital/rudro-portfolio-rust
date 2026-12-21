@@ -1,6 +1,10 @@
-export const config = { matcher: ["/", "/api/chat", "/api/review", "/api/visit"] };
+export const config = { matcher: ["/", "/api/chat", "/api/review", "/api/visit", "/Cargo.toml", "/Cargo.lock", "/src/:path*", "/middleware.js", "/README.md", "/vercel.json"] };
 
 export default async function middleware(req) {
+  const p = new URL(req.url).pathname;
+  if (p === "/Cargo.toml" || p === "/Cargo.lock" || p.startsWith("/src/") || p === "/middleware.js" || p === "/README.md" || p === "/vercel.json") {
+    return new Response("Not found", { status: 404, headers: { "Content-Type": "text/plain", "X-Content-Type-Options": "nosniff" } });
+  }
   const botToken = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!botToken || !chatId) return;
